@@ -77,7 +77,7 @@ Die Priorität folgt aus den möglichen Folgen für Betroffene und Abrechnung (A
 | R1 Abrechnung End-to-End | Delta- und Absolutvergleich mit unabhängig nachgerechnetem Orakel (`lib/werkzeug.mjs`) | Systemtest über API | automatisiert | Viele Zahlen, die sich nach jeder Korrektur ändern; Handrechnung wäre fehleranfällig |
 | R2 Rollenrechte | Rollen-Rechte-Matrix, Positiv-/Negativtest mit getrennten Konten, direkter Aufruf ohne Oberfläche | Systemtest über API | automatisiert | Die Oberfläche blendet Funktionen nur aus; entscheidend ist die Prüfung im Server (Q02) |
 | R3 Zeiterfassung | Anwendungsfälle, Grenzwerte (Anschlussbuchung, 24:00), Zustandsübergänge Stempeluhr | System- und Oberflächentest | automatisiert (API + Browser über DevTools-Protokoll) | Datenhaltung per API exakt prüfbar; Geräte per Emulation reproduzierbar |
-| R3 Bedienung | Anwendungsfälle aus Sicht der Rollen, Sichtprüfung | Oberflächentest im Chrome (Claude-in-Chrome-Erweiterung, `ui/UI-Testfaelle.md`) | manuell geführt, Screenshots je Schritt | Prüft, was Mitarbeitende wirklich sehen und bedienen (Meldungen, Summen, Navigation) |
+| R3 Bedienung | Anwendungsfälle aus Sicht der Rollen, Sichtprüfung | Oberflächentest im Chrome (Browser-Erweiterung zur Fernsteuerung, `ui/UI-Testfaelle.md`) | manuell geführt, Screenshots je Schritt | Prüft, was Mitarbeitende wirklich sehen und bedienen (Meldungen, Summen, Navigation) |
 | R3 Geräte | Geräte- und Netzemulation, Screenshots | Oberflächentest (`ui-geraete.mjs`, headless Chrome über DevTools-Protokoll) | automatisiert, Sichtprüfung der Screenshots manuell | Das sichtbare Chrome-Fenster lässt sich nicht auf Smartphone-Grösse und Mobilfunk umstellen; die Emulation ist reproduzierbar |
 | R4 Fehleingaben | Grenzwertanalyse, ungültige Äquivalenzklassen, Vorher-Nachher-Vergleich | System- und Oberflächentest | automatisiert; Verständlichkeit der Meldung zusätzlich manuell beurteilt | Vergleich «Daten unverändert» ist nur automatisiert vollständig |
 | R5 Last | Lasttest mit parallelen Sitzungen, Konkurrenztest | Systemtest | automatisiert (Node.js, ohne Zusatzwerkzeug) | Gleichzeitigkeit ist manuell nicht reproduzierbar; JMeter/k6 wären für 20 Personen überdimensioniert |
@@ -85,7 +85,7 @@ Die Priorität folgt aus den möglichen Folgen für Betroffene und Abrechnung (A
 | R7 Sicherheit | Black-Box-Prüfung von Kopfzeilen und Sperre | Systemtest | automatisiert | — |
 | Alle | Code-Durchsicht (statischer Test) der Rechte- und Rechenlogik | statisch | manuell | Hinweise für Testfälle (z. B. RR-08, FE-13) |
 
-**Werkzeuge:** Node.js ≥ 20 (keine Pakete nötig), .NET 10 SDK mit xUnit 2.9, Google Chrome (sichtbar mit Claude-in-Chrome-Erweiterung für UI-01 … UI-05; headless für GP-01 … GP-03, UI-04). Alle Werkzeuge sind auf Schulrechnern verfügbar.
+**Werkzeuge:** Node.js ≥ 20 (keine Pakete nötig), .NET 10 SDK mit xUnit 2.9, Google Chrome (sichtbar mit Browser-Erweiterung zur Fernsteuerung für UI-01 … UI-05; headless für GP-01 … GP-03, UI-04). Alle Werkzeuge sind auf Schulrechnern verfügbar.
 
 ---
 
