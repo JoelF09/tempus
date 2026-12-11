@@ -1,0 +1,51 @@
+{
+  "marker": "M450-AUTO",
+  "leistungssoll": {
+    "_quelle": "Annahme A1 im Testkonzept (Pflichtenheft: offene Abnahmegrösse)",
+    "personen": 20,
+    "durchgaenge": 3,
+    "p95LesenMs": 2000,
+    "p95SchreibenMs": 2000,
+    "maxEinzelMs": 5000,
+    "p95AnmeldungLastMs": 3000,
+    "einzelAnmeldungMs": 2000,
+    "konfliktAnfragen": 10
+  },
+  "server": {
+    "_hinweis": "Logins auf g01.ina3b.gbssg.ch (Kopie Produktivsystem bis November 2026). Passwörter nur in .env.",
+    "rollen": {
+      "mitarbeit": "nora.keller",
+      "teilzeit": "luca.meier",
+      "mitarbeit2": "chiara.bernasconi",
+      "projektleitung": "samira.frei",
+      "projektleitung2": "mara.vogel",
+      "entwicklungsleitung": "jonas.baumann",
+      "hr": "elena.rossi",
+      "administration": "andrea.schmid"
+    },
+    "lastkonten": [
+      "stefan.meier", "stefan.meier2", "dario.huber", "aylin.yilmaz", "silvan.brunner",
+      "lea.morel", "noemi.gasser", "david.kuenzler", "valentina.bianchi", "jan.widmer",
+      "miriam.graf", "fabian.suter", "sara.haddad", "tim.albrecht", "olivia.zeller",
+      "pascal.lehmann", "elif.demir", "simon.rueegg", "laura.fontana", "benjamin.ott"
+    ]
+  },
+  "lokal": {
+    "_hinweis": "Lokale Instanz mit Demodaten/tempus.sqlite3 (Logins laut README).",
+    "demopasswort": "Tempus-Demo26!",
+    "rollen": {
+      "mitarbeit": "nora",
+      "teilzeit": "luca",
+      "mitarbeit2": "team03",
+      "projektleitung": "samira",
+      "projektleitung2": "mara",
+      "entwicklungsleitung": "jonas",
+      "hr": "hr",
+      "administration": "admin"
+    },
+    "lastkonten": [
+      "team04", "team05", "team06", "team07", "team08", "team09", "team10", "team11", "team12", "team13",
+      "team14", "team15", "team16", "team17", "team18", "team19", "team20", "team21", "team22", "team23"
+    ]
+  }
+}
