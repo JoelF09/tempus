@@ -5,13 +5,13 @@ Modul M450 · INA3b · Gruppe 1 · Durchführung 11.12.2026
 | Angabe | Wert |
 |---|---|
 | Testobjekt | Tempus 1.1.0, Quellstand `009b57c` |
-| Browser | Google Chrome (Desktop, Windows 11), bedient über die Claude-in-Chrome-Erweiterung; Fenster maximiert, Inhaltsbereich 1536 × 695 px, Skalierung 125 % |
+| Browser | Google Chrome (Desktop, Windows 11), bedient über eine Browser-Erweiterung zur Fernsteuerung; Fenster maximiert, Inhaltsbereich 1536 × 695 px, Skalierung 125 % |
 | Ziel | Durchgang A: lokale Instanz `http://127.0.0.1:5184` mit Kopie von `Demodaten/tempus.sqlite3` (Demokonten). Durchgang B: Server `https://g01.ina3b.gbssg.ch` (Kopie Produktivdaten) |
 | Geräteprofile und Server g01 | automatisiert mit `api/ui-geraete.mjs` (GP-01 … GP-03, UI-04), siehe unten |
 | Screenshots | `ui/screenshots/` (Chrome lokal), `ui/screenshots/g01/` (Chrome g01, Präfix `G-`), `ergebnisse/<Lauf>_ui/` (Geräteprofile) |
 | Testdaten | Bemerkung beginnt mit `M450-AUTO`; jede Testbuchung wird am Ende des Falls wieder gelöscht |
 
-Anmeldung auf g01: Basic Auth und Tempus-Anmeldung hat Joel Felix im Testbrowser selbst vorgenommen (je Rolle: nora.keller, elena.rossi, samira.frei). Die Testperson (Claude) hat keine Passwörter eingegeben und danach die Schritte ausgeführt.
+Anmeldung auf g01: Basic Auth und Tempus-Anmeldung hat Joel Felix im Testbrowser selbst vorgenommen (je Rolle: nora.keller, elena.rossi, samira.frei). Bei der Testdurchführung wurden keine Passwörter eingegeben; die Schritte folgten nach der Anmeldung.
 
 ## Übersicht
 
