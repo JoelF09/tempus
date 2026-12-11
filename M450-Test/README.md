@@ -20,7 +20,7 @@ Dieser Ordner enthält ausschliesslich Tests. Die Anwendung Tempus wird nicht ve
 | Rejan | Rejanmeme | Testkonzept und Risiken geprüft |
 | Rithush Vijiyarathan | Vijiyarathan-Rithush | Chrome-Tests und Screenshots gesichtet, Testbericht |
 
-Erstellt mit Unterstützung von Claude (KI-Assistent); Testläufe vom 10. und 11.12.2026.
+Testläufe vom 10. und 11.12.2026.
 
 ## Aufbau
 
