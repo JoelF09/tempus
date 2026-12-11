@@ -1,0 +1,2580 @@
+{
+  "kopf": {
+    "laufId": "20261211_075800_g01",
+    "angaben": {
+      "Testobjekt": "Tempus 1.1.0 (Quellstand 009b57c)",
+      "Ziel": "https://g01.ina3b.gbssg.ch (Login-Schema server)",
+      "Beginn / Ende": "2026-12-11T07:58:01.179Z / 2026-12-11T07:59:44.583Z",
+      "Testrechner": "DESKTOP-4N8V83S · win32 · Node v22.14.0",
+      "Ausgelieferte Oberfläche = Repository (SHA-256)": "index.html: ja; tempus.js: ja; tempus.css: ja",
+      "Serverdatum (heute)": "2026-12-11",
+      "Aufruf": "node run.mjs",
+      "Aufräumen nach dem Lauf": "keine Restspuren gefunden"
+    }
+  },
+  "faelle": [
+    {
+      "id": "ZE-01",
+      "status": "bestanden",
+      "dauer": 596,
+      "schritte": [
+        {
+          "name": "Erfassen",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Buchung im Journal",
+          "soll": "2026-12-10 08:00–12:30 Pause 30",
+          "ist": "2026-12-10 08:00–12:30 Pause 30",
+          "ok": true
+        },
+        {
+          "name": "Nettominuten im Journal",
+          "soll": 240,
+          "ist": 240,
+          "ok": true
+        },
+        {
+          "name": "Projektsumme in der Übersicht (Delta)",
+          "soll": 240,
+          "ist": 240,
+          "ok": true
+        },
+        {
+          "name": "Buchung bleibt nach neuer Anmeldung gespeichert",
+          "soll": "vorhanden, 240 min",
+          "ist": "vorhanden, 240 min",
+          "ok": true
+        }
+      ],
+      "notizen": [
+        "Testtag 2026-12-10, Projekt Betrieb & Support"
+      ]
+    },
+    {
+      "id": "ZE-02",
+      "status": "bestanden",
+      "dauer": 59,
+      "schritte": [
+        {
+          "name": "Korrektur speichern",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Anzahl Buchungen am Tag",
+          "soll": 1,
+          "ist": 1,
+          "ok": true
+        },
+        {
+          "name": "Werte nach Korrektur",
+          "soll": [
+            [
+              2395,
+              "09:00",
+              "11:30",
+              15,
+              3
+            ]
+          ],
+          "ist": [
+            [
+              2395,
+              "09:00",
+              "11:30",
+              15,
+              3
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "name": "Änderungsprotokoll",
+          "soll": "Eintrag 'Arbeitszeit korrigiert · 2026-12-10 …'",
+          "ist": "Arbeitszeit korrigiert · 2026-12-10 09:00–11:30, 15 min Pause",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "ZE-03",
+      "status": "bestanden",
+      "dauer": 81,
+      "schritte": [
+        {
+          "name": "Löschen",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Verbleibende Buchungen am Tag",
+          "soll": [
+            2397
+          ],
+          "ist": [
+            2397
+          ],
+          "ok": true
+        },
+        {
+          "name": "Zweite Buchung unverändert",
+          "soll": [
+            [
+              "10:00",
+              "12:00",
+              "M450-AUTO ZE-03b"
+            ]
+          ],
+          "ist": [
+            [
+              "10:00",
+              "12:00",
+              "M450-AUTO ZE-03b"
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "ZE-04",
+      "status": "bestanden",
+      "dauer": 104,
+      "schritte": [
+        {
+          "name": "Erste Buchung",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Anschlussbuchung 12:00",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Ende 24:00",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Gespeicherte Intervalle",
+          "soll": [
+            "08:00-12:00",
+            "12:00-13:00",
+            "22:00-24:00"
+          ],
+          "ist": [
+            "08:00-12:00",
+            "12:00-13:00",
+            "22:00-24:00"
+          ],
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "ZE-05",
+      "status": "bestanden",
+      "dauer": 81,
+      "schritte": [
+        {
+          "name": "Start",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Uhr läuft",
+          "soll": "Uhr gesetzt",
+          "ist": "Uhr gesetzt",
+          "ok": true
+        },
+        {
+          "name": "Zweiter Start",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Stempeluhr läuft bereits.",
+          "ok": true
+        },
+        {
+          "name": "Meldung zweiter Start",
+          "soll": "…läuft bereits",
+          "ist": "Stempeluhr läuft bereits.",
+          "ok": true
+        },
+        {
+          "name": "Sofortiger Stopp",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Mindestens eine volle Zeitminute abwarten oder die Uhr verwerfen.",
+          "ok": true
+        },
+        {
+          "name": "Meldung Stopp",
+          "soll": "…volle Zeitminute…",
+          "ist": "Mindestens eine volle Zeitminute abwarten oder die Uhr verwerfen.",
+          "ok": true
+        },
+        {
+          "name": "Verwerfen",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Keine Uhr, keine neue Buchung",
+          "soll": "Uhr=keine, neue Buchungen 0",
+          "ist": "Uhr=keine, neue Buchungen 0",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "ZE-06",
+      "status": "bestanden",
+      "dauer": 108,
+      "schritte": [
+        {
+          "name": "Serverdatum = Datum Zürich",
+          "soll": "2026-12-11",
+          "ist": "2026-12-11",
+          "ok": true
+        },
+        {
+          "name": "Buchung heute 08:26–08:56",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        }
+      ],
+      "notizen": [
+        "Server meldet heute=2026-12-11, Ortszeit Zürich 2026-12-11 08:58"
+      ]
+    },
+    {
+      "id": "ZE-07",
+      "status": "bestanden",
+      "dauer": 61235,
+      "schritte": [
+        {
+          "name": "Start",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Stopp nach 61 s",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Neue Buchungen",
+          "soll": 1,
+          "ist": 1,
+          "ok": true
+        },
+        {
+          "name": "Beginn = Startzeit der Uhr, Dauer ≥ 1 min",
+          "soll": "2026-12-11 ab 09:01, ≥ 1 min",
+          "ist": "2026-12-11 09:01–09:02",
+          "ok": true
+        },
+        {
+          "name": "Uhr gestoppt",
+          "soll": null,
+          "ist": null,
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "AB-01",
+      "status": "bestanden",
+      "dauer": 1030,
+      "schritte": [
+        {
+          "name": "Buchung erfassen",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Projekt A Delta nach Erfassung",
+          "soll": 240,
+          "ist": 240,
+          "ok": true
+        },
+        {
+          "name": "Person in Projekt A Delta",
+          "soll": 240,
+          "ist": 240,
+          "ok": true
+        },
+        {
+          "name": "Gesamtsumme Delta",
+          "soll": 240,
+          "ist": 240,
+          "ok": true
+        },
+        {
+          "name": "Monatstotal Arbeit Delta",
+          "soll": 240,
+          "ist": 240,
+          "ok": true
+        },
+        {
+          "name": "Gesamtsumme = Summe der Projekte",
+          "soll": 240,
+          "ist": 240,
+          "ok": true
+        },
+        {
+          "name": "Korrektur speichern",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Projekt A zurück auf Ausgangswert",
+          "soll": 0,
+          "ist": 0,
+          "ok": true
+        },
+        {
+          "name": "Projekt B Delta nach Korrektur",
+          "soll": 180,
+          "ist": 180,
+          "ok": true
+        },
+        {
+          "name": "Gesamtsumme Delta nach Korrektur",
+          "soll": 180,
+          "ist": 180,
+          "ok": true
+        },
+        {
+          "name": "Monatstotal Arbeit Delta nach Korrektur",
+          "soll": 180,
+          "ist": 180,
+          "ok": true
+        },
+        {
+          "name": "Monatsdifferenz Delta nach Korrektur",
+          "soll": 180,
+          "ist": 180,
+          "ok": true
+        },
+        {
+          "name": "Projektleitung (rafael.costa) sieht Projekt B wie Entwicklungsleitung",
+          "soll": 180,
+          "ist": 180,
+          "ok": true
+        },
+        {
+          "name": "Nach Löschen Gesamtsumme wieder Ausgangswert",
+          "soll": 0,
+          "ist": 0,
+          "ok": true
+        }
+      ],
+      "notizen": [
+        "Projekt A=2 (Betrieb & Support), B=3 (Interne Weiterbildung, Leitung rafael.costa), Testtag 2026-12-10"
+      ]
+    },
+    {
+      "id": "AB-02",
+      "status": "bestanden",
+      "dauer": 381,
+      "schritte": [
+        {
+          "name": "Monatssoll (nachgerechnet aus Wochenplan)",
+          "soll": 2592,
+          "ist": 2592,
+          "ok": true
+        },
+        {
+          "name": "Vortrag = Endsaldo 2026-11",
+          "soll": -566,
+          "ist": -566,
+          "ok": true
+        },
+        {
+          "name": "Endsaldo = Vortrag + Monatsdifferenz (vorher)",
+          "soll": -3158,
+          "ist": -3158,
+          "ok": true
+        },
+        {
+          "name": "3 h an planfreiem Tag 2026-12-06",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "4 h an Plantag 2026-12-10",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Monatsdifferenz Delta",
+          "soll": 420,
+          "ist": 420,
+          "ok": true
+        },
+        {
+          "name": "Endsaldo Delta",
+          "soll": 420,
+          "ist": 420,
+          "ok": true
+        },
+        {
+          "name": "Soll unverändert",
+          "soll": 2592,
+          "ist": 2592,
+          "ok": true
+        },
+        {
+          "name": "Tageszeile planfreier Tag 2026-12-06 [Soll, Arbeit, Differenz]",
+          "soll": [
+            0,
+            180,
+            180
+          ],
+          "ist": [
+            0,
+            180,
+            180
+          ],
+          "ok": true
+        },
+        {
+          "name": "Tageszeile Plantag 2026-12-10 (Plan 288) [Soll, Arbeit, Differenz]",
+          "soll": [
+            288,
+            240,
+            -48
+          ],
+          "ist": [
+            288,
+            240,
+            -48
+          ],
+          "ok": true
+        },
+        {
+          "name": "Endsaldo = Vortrag + Monatsdifferenz (nachher)",
+          "soll": -2738,
+          "ist": -2738,
+          "ok": true
+        }
+      ],
+      "notizen": [
+        "Wochenplan(e): ab 2026-10-01: 288,288,288,288,288,0,0",
+        "Pensum laut aktuellem Plan: 60 %"
+      ]
+    },
+    {
+      "id": "AB-03",
+      "status": "bestanden",
+      "dauer": 603,
+      "schritte": [
+        {
+          "name": "Antrag stellen",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Beantragt wirkt nicht auf Bilanz",
+          "soll": {
+            "carry": -566,
+            "actual": 0,
+            "target": 2592,
+            "credit": 0,
+            "planned": 6624,
+            "delta": -2592,
+            "balance": -3158
+          },
+          "ist": {
+            "carry": -566,
+            "actual": 0,
+            "target": 2592,
+            "credit": 0,
+            "planned": 6624,
+            "delta": -2592,
+            "balance": -3158
+          },
+          "ok": true
+        },
+        {
+          "name": "HR bewilligt",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Tageszeile 2026-12-10: [Art, Soll, Gutschrift, Differenz]",
+          "soll": [
+            "Ferien",
+            288,
+            288,
+            0
+          ],
+          "ist": [
+            "Ferien",
+            288,
+            288,
+            0
+          ],
+          "ok": true
+        },
+        {
+          "name": "Monatssoll Delta",
+          "soll": 0,
+          "ist": 0,
+          "ok": true
+        },
+        {
+          "name": "Gutschrift Delta",
+          "soll": 288,
+          "ist": 288,
+          "ok": true
+        },
+        {
+          "name": "Monatsdifferenz Delta",
+          "soll": 288,
+          "ist": 288,
+          "ok": true
+        },
+        {
+          "name": "Endsaldo Delta",
+          "soll": 288,
+          "ist": 288,
+          "ok": true
+        },
+        {
+          "name": "HR-Liste = persönliche Auswertung",
+          "soll": {
+            "carry": -566,
+            "actual": 0,
+            "target": 2592,
+            "credit": 288,
+            "planned": 6624,
+            "delta": -2304,
+            "balance": -2870
+          },
+          "ist": {
+            "carry": -566,
+            "actual": 0,
+            "target": 2592,
+            "credit": 288,
+            "planned": 6624,
+            "delta": -2304,
+            "balance": -2870
+          },
+          "ok": true
+        },
+        {
+          "name": "HR-Liste unbezahlte Minuten Delta",
+          "soll": 0,
+          "ist": 0,
+          "ok": true
+        },
+        {
+          "name": "Buchung am Abwesenheitstag abgewiesen",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Für diesen Tag ist eine ganztägige Abwesenheit bewilligt.",
+          "ok": true
+        },
+        {
+          "name": "Nach Widerruf wieder Ausgangswerte",
+          "soll": {
+            "carry": -566,
+            "actual": 0,
+            "target": 2592,
+            "credit": 0,
+            "planned": 6624,
+            "delta": -2592,
+            "balance": -3158
+          },
+          "ist": {
+            "carry": -566,
+            "actual": 0,
+            "target": 2592,
+            "credit": 0,
+            "planned": 6624,
+            "delta": -2592,
+            "balance": -3158
+          },
+          "ok": true
+        }
+      ],
+      "notizen": [
+        "Testtag 2026-12-10, Tagesplan 288 min; Orakel ohne Absenz {\"soll\":288,\"arbeit\":0,\"gutschrift\":0,\"differenz\":-288}, mit Ferien {\"soll\":288,\"arbeit\":0,\"gutschrift\":288,\"differenz\":0}"
+      ]
+    },
+    {
+      "id": "AB-04",
+      "status": "bestanden",
+      "dauer": 568,
+      "schritte": [
+        {
+          "name": "Antrag stellen",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Beantragt wirkt nicht auf Bilanz",
+          "soll": {
+            "carry": -566,
+            "actual": 0,
+            "target": 2592,
+            "credit": 0,
+            "planned": 6624,
+            "delta": -2592,
+            "balance": -3158
+          },
+          "ist": {
+            "carry": -566,
+            "actual": 0,
+            "target": 2592,
+            "credit": 0,
+            "planned": 6624,
+            "delta": -2592,
+            "balance": -3158
+          },
+          "ok": true
+        },
+        {
+          "name": "HR bewilligt",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Tageszeile 2026-12-10: [Art, Soll, Gutschrift, Differenz]",
+          "soll": [
+            "Gleitzeitabbau",
+            288,
+            0,
+            -288
+          ],
+          "ist": [
+            "Gleitzeitabbau",
+            288,
+            0,
+            -288
+          ],
+          "ok": true
+        },
+        {
+          "name": "Monatssoll Delta",
+          "soll": 0,
+          "ist": 0,
+          "ok": true
+        },
+        {
+          "name": "Gutschrift Delta",
+          "soll": 0,
+          "ist": 0,
+          "ok": true
+        },
+        {
+          "name": "Monatsdifferenz Delta",
+          "soll": 0,
+          "ist": 0,
+          "ok": true
+        },
+        {
+          "name": "Endsaldo Delta",
+          "soll": 0,
+          "ist": 0,
+          "ok": true
+        },
+        {
+          "name": "HR-Liste = persönliche Auswertung",
+          "soll": {
+            "carry": -566,
+            "actual": 0,
+            "target": 2592,
+            "credit": 0,
+            "planned": 6624,
+            "delta": -2592,
+            "balance": -3158
+          },
+          "ist": {
+            "carry": -566,
+            "actual": 0,
+            "target": 2592,
+            "credit": 0,
+            "planned": 6624,
+            "delta": -2592,
+            "balance": -3158
+          },
+          "ok": true
+        },
+        {
+          "name": "HR-Liste unbezahlte Minuten Delta",
+          "soll": 0,
+          "ist": 0,
+          "ok": true
+        },
+        {
+          "name": "Buchung am Abwesenheitstag abgewiesen",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Für diesen Tag ist eine ganztägige Abwesenheit bewilligt.",
+          "ok": true
+        },
+        {
+          "name": "Nach Widerruf wieder Ausgangswerte",
+          "soll": {
+            "carry": -566,
+            "actual": 0,
+            "target": 2592,
+            "credit": 0,
+            "planned": 6624,
+            "delta": -2592,
+            "balance": -3158
+          },
+          "ist": {
+            "carry": -566,
+            "actual": 0,
+            "target": 2592,
+            "credit": 0,
+            "planned": 6624,
+            "delta": -2592,
+            "balance": -3158
+          },
+          "ok": true
+        }
+      ],
+      "notizen": [
+        "Testtag 2026-12-10, Tagesplan 288 min; Orakel ohne Absenz {\"soll\":288,\"arbeit\":0,\"gutschrift\":0,\"differenz\":-288}, mit Gleitzeitabbau {\"soll\":288,\"arbeit\":0,\"gutschrift\":0,\"differenz\":-288}"
+      ]
+    },
+    {
+      "id": "AB-05",
+      "status": "bestanden",
+      "dauer": 616,
+      "schritte": [
+        {
+          "name": "Antrag stellen",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Beantragt wirkt nicht auf Bilanz",
+          "soll": {
+            "carry": -566,
+            "actual": 0,
+            "target": 2592,
+            "credit": 0,
+            "planned": 6624,
+            "delta": -2592,
+            "balance": -3158
+          },
+          "ist": {
+            "carry": -566,
+            "actual": 0,
+            "target": 2592,
+            "credit": 0,
+            "planned": 6624,
+            "delta": -2592,
+            "balance": -3158
+          },
+          "ok": true
+        },
+        {
+          "name": "HR bewilligt",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Tageszeile 2026-12-10: [Art, Soll, Gutschrift, Differenz]",
+          "soll": [
+            "Unbezahlter Urlaub",
+            0,
+            0,
+            0
+          ],
+          "ist": [
+            "Unbezahlter Urlaub",
+            0,
+            0,
+            0
+          ],
+          "ok": true
+        },
+        {
+          "name": "Monatssoll Delta",
+          "soll": -288,
+          "ist": -288,
+          "ok": true
+        },
+        {
+          "name": "Gutschrift Delta",
+          "soll": 0,
+          "ist": 0,
+          "ok": true
+        },
+        {
+          "name": "Monatsdifferenz Delta",
+          "soll": 288,
+          "ist": 288,
+          "ok": true
+        },
+        {
+          "name": "Endsaldo Delta",
+          "soll": 288,
+          "ist": 288,
+          "ok": true
+        },
+        {
+          "name": "HR-Liste = persönliche Auswertung",
+          "soll": {
+            "carry": -566,
+            "actual": 0,
+            "target": 2304,
+            "credit": 0,
+            "planned": 6336,
+            "delta": -2304,
+            "balance": -2870
+          },
+          "ist": {
+            "carry": -566,
+            "actual": 0,
+            "target": 2304,
+            "credit": 0,
+            "planned": 6336,
+            "delta": -2304,
+            "balance": -2870
+          },
+          "ok": true
+        },
+        {
+          "name": "HR-Liste unbezahlte Minuten Delta",
+          "soll": 288,
+          "ist": 288,
+          "ok": true
+        },
+        {
+          "name": "Buchung am Abwesenheitstag abgewiesen",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Für diesen Tag ist eine ganztägige Abwesenheit bewilligt.",
+          "ok": true
+        },
+        {
+          "name": "Nach Widerruf wieder Ausgangswerte",
+          "soll": {
+            "carry": -566,
+            "actual": 0,
+            "target": 2592,
+            "credit": 0,
+            "planned": 6624,
+            "delta": -2592,
+            "balance": -3158
+          },
+          "ist": {
+            "carry": -566,
+            "actual": 0,
+            "target": 2592,
+            "credit": 0,
+            "planned": 6624,
+            "delta": -2592,
+            "balance": -3158
+          },
+          "ok": true
+        }
+      ],
+      "notizen": [
+        "Testtag 2026-12-10, Tagesplan 288 min; Orakel ohne Absenz {\"soll\":288,\"arbeit\":0,\"gutschrift\":0,\"differenz\":-288}, mit Unbezahlter Urlaub {\"soll\":0,\"arbeit\":0,\"gutschrift\":0,\"differenz\":0}"
+      ]
+    },
+    {
+      "id": "AB-06",
+      "status": "bestanden",
+      "dauer": 281,
+      "schritte": [
+        {
+          "name": "Monatsarbeit Delta durch Testbuchung",
+          "soll": 457,
+          "ist": 457,
+          "ok": true
+        },
+        {
+          "name": "Entwurf speichern",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Minuten im Lohnblatt",
+          "soll": 457,
+          "ist": 457,
+          "ok": true
+        },
+        {
+          "name": "Grundlohn CHF",
+          "soll": 228.5,
+          "ist": 228.5,
+          "ok": true
+        },
+        {
+          "name": "Brutto CHF",
+          "soll": 248.5,
+          "ist": 248.5,
+          "ok": true
+        },
+        {
+          "name": "Netto CHF",
+          "soll": 213.5,
+          "ist": 213.5,
+          "ok": true
+        },
+        {
+          "name": "Stand Entwurf (definitiv)",
+          "soll": false,
+          "ist": false,
+          "ok": true
+        },
+        {
+          "name": "Bearbeitende Person",
+          "soll": "Elena Rossi",
+          "ist": "Elena Rossi",
+          "ok": true
+        }
+      ],
+      "notizen": [
+        "Lohnblatt-Entwurf 2026-12 für luca.meier: 457 min → Grundlohn 228.50, Brutto 248.50, Netto 213.50 (bleibt als Entwurf mit Bemerkung M450-AUTO AB-06 stehen)"
+      ]
+    },
+    {
+      "id": "AB-07",
+      "status": "bestanden",
+      "dauer": 2475,
+      "schritte": [
+        {
+          "name": "2026-12: 50 Personen konsistent",
+          "soll": "alle konsistent",
+          "ist": "alle konsistent",
+          "ok": true
+        },
+        {
+          "name": "2026-11: 50 Personen konsistent",
+          "soll": "alle konsistent",
+          "ist": "alle konsistent",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "RR-01",
+      "status": "bestanden",
+      "dauer": 208,
+      "schritte": [
+        {
+          "name": "mitarbeit: eigenes Journal",
+          "soll": "HTTP 200",
+          "ist": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "mitarbeit: fremdes Journal",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "projektleitung: eigenes Journal",
+          "soll": "HTTP 200",
+          "ist": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "projektleitung: fremdes Journal",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "entwicklungsleitung: eigenes Journal",
+          "soll": "HTTP 200",
+          "ist": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "entwicklungsleitung: fremdes Journal",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "hr: eigenes Journal",
+          "soll": "HTTP 200",
+          "ist": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "hr: fremdes Journal",
+          "soll": "HTTP 200",
+          "ist": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "administration: eigenes Journal",
+          "soll": "HTTP 200",
+          "ist": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "administration: fremdes Journal",
+          "soll": "HTTP 200",
+          "ist": "HTTP 200",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "RR-02",
+      "status": "bestanden",
+      "dauer": 107,
+      "schritte": [
+        {
+          "name": "mitarbeit: Projektbericht",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "projektleitung: Projektbericht",
+          "soll": "HTTP 200",
+          "ist": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "projektleitung: sichtbare Projekte = zugewiesene",
+          "soll": [
+            1
+          ],
+          "ist": [
+            1
+          ],
+          "ok": true
+        },
+        {
+          "name": "entwicklungsleitung: Projektbericht",
+          "soll": "HTTP 200",
+          "ist": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "entwicklungsleitung: sichtbare Projekte = alle",
+          "soll": [
+            1,
+            2,
+            3
+          ],
+          "ist": [
+            1,
+            2,
+            3
+          ],
+          "ok": true
+        },
+        {
+          "name": "hr: Projektbericht",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "administration: Projektbericht",
+          "soll": "HTTP 200",
+          "ist": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "administration: sichtbare Projekte = alle",
+          "soll": [
+            1,
+            2,
+            3
+          ],
+          "ist": [
+            1,
+            2,
+            3
+          ],
+          "ok": true
+        },
+        {
+          "name": "projektleitung: Journal der beteiligten Person Adrian Moser (2026-11)",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "projektleitung: Lohnblatt der beteiligten Person",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "RR-03",
+      "status": "bestanden",
+      "dauer": 417,
+      "schritte": [
+        {
+          "name": "mitarbeit: HR-Stundenliste",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "mitarbeit: fremdes Lohnblatt",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "projektleitung: HR-Stundenliste",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "projektleitung: fremdes Lohnblatt",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "entwicklungsleitung: HR-Stundenliste",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "entwicklungsleitung: fremdes Lohnblatt",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "hr: HR-Stundenliste",
+          "soll": "HTTP 200",
+          "ist": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "hr: fremdes Lohnblatt",
+          "soll": "HTTP 200",
+          "ist": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "administration: HR-Stundenliste",
+          "soll": "HTTP 200",
+          "ist": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "administration: fremdes Lohnblatt",
+          "soll": "HTTP 200",
+          "ist": "HTTP 200",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "RR-04",
+      "status": "bestanden",
+      "dauer": 170,
+      "schritte": [
+        {
+          "name": "mitarbeit: fremde Buchung ändern",
+          "soll": "HTTP 4xx",
+          "ist": "HTTP 400 · Buchung nicht gefunden.",
+          "ok": true
+        },
+        {
+          "name": "mitarbeit: fremde Buchung löschen",
+          "soll": "HTTP 4xx",
+          "ist": "HTTP 400 · Buchung nicht gefunden.",
+          "ok": true
+        },
+        {
+          "name": "projektleitung: fremde Buchung ändern",
+          "soll": "HTTP 4xx",
+          "ist": "HTTP 400 · Buchung nicht gefunden.",
+          "ok": true
+        },
+        {
+          "name": "projektleitung: fremde Buchung löschen",
+          "soll": "HTTP 4xx",
+          "ist": "HTTP 400 · Buchung nicht gefunden.",
+          "ok": true
+        },
+        {
+          "name": "entwicklungsleitung: fremde Buchung ändern",
+          "soll": "HTTP 4xx",
+          "ist": "HTTP 400 · Buchung nicht gefunden.",
+          "ok": true
+        },
+        {
+          "name": "entwicklungsleitung: fremde Buchung löschen",
+          "soll": "HTTP 4xx",
+          "ist": "HTTP 400 · Buchung nicht gefunden.",
+          "ok": true
+        },
+        {
+          "name": "hr: fremde Buchung ändern",
+          "soll": "HTTP 4xx",
+          "ist": "HTTP 400 · Buchung nicht gefunden.",
+          "ok": true
+        },
+        {
+          "name": "hr: fremde Buchung löschen",
+          "soll": "HTTP 4xx",
+          "ist": "HTTP 400 · Buchung nicht gefunden.",
+          "ok": true
+        },
+        {
+          "name": "administration: fremde Buchung ändern",
+          "soll": "HTTP 4xx",
+          "ist": "HTTP 400 · Buchung nicht gefunden.",
+          "ok": true
+        },
+        {
+          "name": "administration: fremde Buchung löschen",
+          "soll": "HTTP 4xx",
+          "ist": "HTTP 400 · Buchung nicht gefunden.",
+          "ok": true
+        },
+        {
+          "name": "Buchung danach unverändert",
+          "soll": [
+            [
+              480,
+              540,
+              "M450-AUTO RR-04 Opfer"
+            ]
+          ],
+          "ist": [
+            [
+              480,
+              540,
+              "M450-AUTO RR-04 Opfer"
+            ]
+          ],
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "RR-05",
+      "status": "bestanden",
+      "dauer": 102,
+      "schritte": [
+        {
+          "name": "mitarbeit: bewilligen",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "projektleitung: bewilligen",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "entwicklungsleitung: bewilligen",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "Status nach Fremdversuchen",
+          "soll": "Beantragt",
+          "ist": "Beantragt",
+          "ok": true
+        },
+        {
+          "name": "hr: bewilligen",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Status nach HR",
+          "soll": "Bewilligt",
+          "ist": "Bewilligt",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "RR-06",
+      "status": "bestanden",
+      "dauer": 57,
+      "schritte": [
+        {
+          "name": "HR stellt eigenen Antrag",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "HR bewilligt eigenen Antrag",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "Administration lehnt ab",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "RR-07",
+      "status": "bestanden",
+      "dauer": 18,
+      "schritte": [
+        {
+          "name": "HR schliesst eigenen Vormonat ab",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "Vormonat bleibt offen",
+          "soll": false,
+          "ist": false,
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "RR-08",
+      "status": "Abweichung",
+      "dauer": 31,
+      "schritte": [
+        {
+          "name": "HR speichert eigenes Lohnblatt",
+          "soll": "HTTP 403",
+          "ist": "HTTP 204",
+          "ok": false
+        },
+        {
+          "name": "Lohnblatt unverändert",
+          "soll": {
+            "person": "Elena Rossi",
+            "login": "elena.rossi",
+            "monat": "2026-12",
+            "erstelltVon": "Elena Rossi",
+            "stand": "2026-12-11 08:59 +01:00",
+            "eingabe": {
+              "arbeitgeber": "M450-AUTO Testfirma",
+              "modell": "Stundenlohn",
+              "ansatz": 0,
+              "korrektur": 0,
+              "zulagen": 0,
+              "sozialbeitraege": 0,
+              "pensionskasse": 0,
+              "versicherung": 0,
+              "steuer": 0,
+              "weitere": 0,
+              "bemerkung": "M450-AUTO RR-08 Selbstbearbeitung",
+              "definitiv": false
+            },
+            "betrag": {
+              "minuten": 0,
+              "basis": 0,
+              "brutto": 0,
+              "abzuege": 0,
+              "netto": 0
+            }
+          },
+          "ist": {
+            "person": "Elena Rossi",
+            "login": "elena.rossi",
+            "monat": "2026-12",
+            "erstelltVon": "Elena Rossi",
+            "stand": "2026-12-11 09:02 +01:00",
+            "eingabe": {
+              "arbeitgeber": "M450-AUTO Testfirma",
+              "modell": "Stundenlohn",
+              "ansatz": 0,
+              "korrektur": 0,
+              "zulagen": 0,
+              "sozialbeitraege": 0,
+              "pensionskasse": 0,
+              "versicherung": 0,
+              "steuer": 0,
+              "weitere": 0,
+              "bemerkung": "M450-AUTO RR-08 Selbstbearbeitung",
+              "definitiv": false
+            },
+            "betrag": {
+              "minuten": 0,
+              "basis": 0,
+              "brutto": 0,
+              "abzuege": 0,
+              "netto": 0
+            }
+          },
+          "ok": false
+        }
+      ],
+      "notizen": [
+        "Lohnblatt vorher: vorhanden; nachher: Ansatz 0, bearbeitet von Elena Rossi"
+      ]
+    },
+    {
+      "id": "RR-09",
+      "status": "bestanden",
+      "dauer": 157,
+      "schritte": [
+        {
+          "name": "mitarbeit: Projekt anlegen",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "mitarbeit: Konto anlegen",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "mitarbeit: Projektleitung setzen",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "mitarbeit: Wochenplan ändern",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "projektleitung: Projekt anlegen",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "projektleitung: Konto anlegen",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "projektleitung: Projektleitung setzen",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "projektleitung: Wochenplan ändern",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "entwicklungsleitung: Projekt anlegen",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "entwicklungsleitung: Konto anlegen",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "entwicklungsleitung: Projektleitung setzen",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "entwicklungsleitung: Wochenplan ändern",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "hr: Projekt anlegen",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "hr: Konto anlegen",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "hr: Projektleitung setzen",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "hr: Wochenplan ändern",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "Projekte und Leitungen unverändert",
+          "soll": [
+            {
+              "id": 2,
+              "name": "Betrieb & Support",
+              "leadId": 6
+            },
+            {
+              "id": 3,
+              "name": "Interne Weiterbildung",
+              "leadId": 8
+            },
+            {
+              "id": 1,
+              "name": "Kundenportal",
+              "leadId": 3
+            }
+          ],
+          "ist": [
+            {
+              "id": 2,
+              "name": "Betrieb & Support",
+              "leadId": 6
+            },
+            {
+              "id": 3,
+              "name": "Interne Weiterbildung",
+              "leadId": 8
+            },
+            {
+              "id": 1,
+              "name": "Kundenportal",
+              "leadId": 3
+            }
+          ],
+          "ok": true
+        },
+        {
+          "name": "Anzahl Konten unverändert",
+          "soll": 50,
+          "ist": 50,
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "RR-10",
+      "status": "bestanden",
+      "dauer": 36,
+      "schritte": [
+        {
+          "name": "State ohne Sitzung",
+          "soll": "HTTP 401",
+          "ist": "HTTP 401",
+          "ok": true
+        },
+        {
+          "name": "Projektbericht ohne Sitzung",
+          "soll": "HTTP 401",
+          "ist": "HTTP 401",
+          "ok": true
+        },
+        {
+          "name": "Buchung ohne X-Tempus",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "Schreibaufruf mit fremder Origin",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für diese Aktion fehlt die Berechtigung.",
+          "ok": true
+        },
+        {
+          "name": "Keine Buchung entstanden",
+          "soll": 0,
+          "ist": 0,
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "RR-11",
+      "status": "nicht ausgeführt",
+      "dauer": 0,
+      "schritte": [],
+      "notizen": [
+        "Nur gegen lokale Instanz: der Fall verändert Abschlüsse, Projektleitungen oder Passwörter, die sich auf dem gemeinsamen Testserver nicht sicher zurücksetzen lassen (Annahme A5)."
+      ]
+    },
+    {
+      "id": "FE-01",
+      "status": "bestanden",
+      "dauer": 93,
+      "schritte": [
+        {
+          "name": "Abweisung",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Die Pause muss kürzer als die erfasste Zeit sein.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nennt Ursache",
+          "soll": "Meldung passend zu /Pause/",
+          "ist": "Die Pause muss kürzer als die erfasste Zeit sein.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nicht technisch",
+          "soll": "verständlicher deutscher Text",
+          "ist": "Die Pause muss kürzer als die erfasste Zeit sein.",
+          "ok": true
+        },
+        {
+          "name": "Gespeicherte Daten unverändert",
+          "soll": "identisch",
+          "ist": "identisch",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "FE-02",
+      "status": "bestanden",
+      "dauer": 74,
+      "schritte": [
+        {
+          "name": "Abweisung",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Das Ende muss am selben Tag nach dem Beginn liegen.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nennt Ursache",
+          "soll": "Meldung passend zu /Ende.*Beginn/",
+          "ist": "Das Ende muss am selben Tag nach dem Beginn liegen.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nicht technisch",
+          "soll": "verständlicher deutscher Text",
+          "ist": "Das Ende muss am selben Tag nach dem Beginn liegen.",
+          "ok": true
+        },
+        {
+          "name": "Gespeicherte Daten unverändert",
+          "soll": "identisch",
+          "ist": "identisch",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "FE-03",
+      "status": "bestanden",
+      "dauer": 78,
+      "schritte": [
+        {
+          "name": "Abweisung",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Dieser Zeitraum überschneidet sich mit einer Buchung.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nennt Ursache",
+          "soll": "Meldung passend zu /überschneidet/i",
+          "ist": "Dieser Zeitraum überschneidet sich mit einer Buchung.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nicht technisch",
+          "soll": "verständlicher deutscher Text",
+          "ist": "Dieser Zeitraum überschneidet sich mit einer Buchung.",
+          "ok": true
+        },
+        {
+          "name": "Gespeicherte Daten unverändert",
+          "soll": "identisch",
+          "ist": "identisch",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "FE-04",
+      "status": "bestanden",
+      "dauer": 123,
+      "schritte": [
+        {
+          "name": "Abweisung",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Bitte ein gültiges Datum zwischen 2000 und 2099 wählen.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nennt Ursache",
+          "soll": "Meldung passend zu /Datum|2000/",
+          "ist": "Bitte ein gültiges Datum zwischen 2000 und 2099 wählen.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nicht technisch",
+          "soll": "verständlicher deutscher Text",
+          "ist": "Bitte ein gültiges Datum zwischen 2000 und 2099 wählen.",
+          "ok": true
+        },
+        {
+          "name": "Gespeicherte Daten unverändert",
+          "soll": "identisch",
+          "ist": "identisch",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "FE-05",
+      "status": "bestanden",
+      "dauer": 85,
+      "schritte": [
+        {
+          "name": "Abweisung",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Arbeitstag liegt ausserhalb des zulässigen Zeitraums.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nennt Ursache",
+          "soll": "Meldung passend zu /Zeitraum|Zukunft/",
+          "ist": "Arbeitstag liegt ausserhalb des zulässigen Zeitraums.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nicht technisch",
+          "soll": "verständlicher deutscher Text",
+          "ist": "Arbeitstag liegt ausserhalb des zulässigen Zeitraums.",
+          "ok": true
+        },
+        {
+          "name": "Gespeicherte Daten unverändert",
+          "soll": "identisch",
+          "ist": "identisch",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "FE-06",
+      "status": "bestanden",
+      "dauer": 83,
+      "schritte": [
+        {
+          "name": "Abweisung",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Zeit bitte als HH:mm eingeben.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nennt Ursache",
+          "soll": "Meldung passend zu /HH:mm|Zeit/",
+          "ist": "Zeit bitte als HH:mm eingeben.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nicht technisch",
+          "soll": "verständlicher deutscher Text",
+          "ist": "Zeit bitte als HH:mm eingeben.",
+          "ok": true
+        },
+        {
+          "name": "Gespeicherte Daten unverändert",
+          "soll": "identisch",
+          "ist": "identisch",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "FE-07",
+      "status": "bestanden",
+      "dauer": 100,
+      "schritte": [
+        {
+          "name": "Abweisung",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Text muss zwischen 0 und 300 Zeichen lang sein.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nennt Ursache",
+          "soll": "Meldung passend zu /300/",
+          "ist": "Text muss zwischen 0 und 300 Zeichen lang sein.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nicht technisch",
+          "soll": "verständlicher deutscher Text",
+          "ist": "Text muss zwischen 0 und 300 Zeichen lang sein.",
+          "ok": true
+        },
+        {
+          "name": "Gespeicherte Daten unverändert",
+          "soll": "identisch",
+          "ist": "identisch",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "FE-08",
+      "status": "bestanden",
+      "dauer": 102,
+      "schritte": [
+        {
+          "name": "Abweisung",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Die Pause muss kürzer als die erfasste Zeit sein.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nennt Ursache",
+          "soll": "Meldung passend zu /Pause/",
+          "ist": "Die Pause muss kürzer als die erfasste Zeit sein.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nicht technisch",
+          "soll": "verständlicher deutscher Text",
+          "ist": "Die Pause muss kürzer als die erfasste Zeit sein.",
+          "ok": true
+        },
+        {
+          "name": "Gespeicherte Daten unverändert",
+          "soll": "identisch",
+          "ist": "identisch",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "FE-09",
+      "status": "bestanden",
+      "dauer": 97,
+      "schritte": [
+        {
+          "name": "Abweisung",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Projekt unbekannt.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nennt Ursache",
+          "soll": "Meldung passend zu /Projekt/",
+          "ist": "Projekt unbekannt.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nicht technisch",
+          "soll": "verständlicher deutscher Text",
+          "ist": "Projekt unbekannt.",
+          "ok": true
+        },
+        {
+          "name": "Gespeicherte Daten unverändert",
+          "soll": "identisch",
+          "ist": "identisch",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "FE-10",
+      "status": "bestanden",
+      "dauer": 94,
+      "schritte": [
+        {
+          "name": "Abweisung",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Die Pause muss kürzer als die erfasste Zeit sein.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nennt Ursache",
+          "soll": "Meldung passend zu /Pause/",
+          "ist": "Die Pause muss kürzer als die erfasste Zeit sein.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nicht technisch",
+          "soll": "verständlicher deutscher Text",
+          "ist": "Die Pause muss kürzer als die erfasste Zeit sein.",
+          "ok": true
+        },
+        {
+          "name": "Gespeicherte Daten unverändert",
+          "soll": "identisch",
+          "ist": "identisch",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "FE-11",
+      "status": "bestanden",
+      "dauer": 101,
+      "schritte": [
+        {
+          "name": "Abweisung",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Abwesenheitszeitraum ungültig.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nennt Ursache",
+          "soll": "Meldung passend zu /ungültig|Zeitraum/",
+          "ist": "Abwesenheitszeitraum ungültig.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nicht technisch",
+          "soll": "verständlicher deutscher Text",
+          "ist": "Abwesenheitszeitraum ungültig.",
+          "ok": true
+        },
+        {
+          "name": "Gespeicherte Daten unverändert",
+          "soll": "identisch",
+          "ist": "identisch",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "FE-12",
+      "status": "bestanden",
+      "dauer": 80,
+      "schritte": [
+        {
+          "name": "Abweisung",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Abwesenheitsart unbekannt.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nennt Ursache",
+          "soll": "Meldung passend zu /Abwesenheitsart|Art/",
+          "ist": "Abwesenheitsart unbekannt.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nicht technisch",
+          "soll": "verständlicher deutscher Text",
+          "ist": "Abwesenheitsart unbekannt.",
+          "ok": true
+        },
+        {
+          "name": "Gespeicherte Daten unverändert",
+          "soll": "identisch",
+          "ist": "identisch",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "FE-13",
+      "status": "Abweichung",
+      "dauer": 80,
+      "schritte": [
+        {
+          "name": "Abweisung",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400",
+          "ok": true
+        },
+        {
+          "name": "Meldung nennt Ursache",
+          "soll": "Meldung passend zu /Pause/",
+          "ist": "(keine Meldung)",
+          "ok": false
+        },
+        {
+          "name": "Meldung nicht technisch",
+          "soll": "verständlicher deutscher Text",
+          "ist": "(keine Meldung)",
+          "ok": false
+        },
+        {
+          "name": "Gespeicherte Daten unverändert",
+          "soll": "identisch",
+          "ist": "identisch",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "FE-14",
+      "status": "bestanden",
+      "dauer": 68,
+      "schritte": [
+        {
+          "name": "Abweisung",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Zeit bitte als HH:mm eingeben.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nennt Ursache",
+          "soll": "Meldung passend zu /HH:mm|Zeit/",
+          "ist": "Zeit bitte als HH:mm eingeben.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nicht technisch",
+          "soll": "verständlicher deutscher Text",
+          "ist": "Zeit bitte als HH:mm eingeben.",
+          "ok": true
+        },
+        {
+          "name": "Gespeicherte Daten unverändert",
+          "soll": "identisch",
+          "ist": "identisch",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "FE-15",
+      "status": "bestanden",
+      "dauer": 46,
+      "schritte": [
+        {
+          "name": "Speichern",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Gespeicherte Notizlänge",
+          "soll": 300,
+          "ist": 300,
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "FE-16",
+      "status": "bestanden",
+      "dauer": 31,
+      "schritte": [
+        {
+          "name": "Zulage 20.005",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Ungültiger Geldbetrag. Maximal zwei Dezimalstellen verwenden.",
+          "ok": true
+        },
+        {
+          "name": "Zulage 20.005: Meldung",
+          "soll": "Meldung zum Geldbetrag",
+          "ist": "Ungültiger Geldbetrag. Maximal zwei Dezimalstellen verwenden.",
+          "ok": true
+        },
+        {
+          "name": "Zulage −10.00",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Ungültiger Geldbetrag. Maximal zwei Dezimalstellen verwenden.",
+          "ok": true
+        },
+        {
+          "name": "Zulage −10.00: Meldung",
+          "soll": "Meldung zum Geldbetrag",
+          "ist": "Ungültiger Geldbetrag. Maximal zwei Dezimalstellen verwenden.",
+          "ok": true
+        },
+        {
+          "name": "Lohnblatt unverändert",
+          "soll": {
+            "person": "Luca Meier",
+            "login": "luca.meier",
+            "monat": "2026-12",
+            "erstelltVon": "Elena Rossi",
+            "stand": "2026-12-11 09:02 +01:00",
+            "eingabe": {
+              "arbeitgeber": "M450-AUTO Testfirma",
+              "modell": "Stundenlohn",
+              "ansatz": 30,
+              "korrektur": 0,
+              "zulagen": 20,
+              "sozialbeitraege": 35,
+              "pensionskasse": 0,
+              "versicherung": 0,
+              "steuer": 0,
+              "weitere": 0,
+              "bemerkung": "M450-AUTO AB-06",
+              "definitiv": false
+            },
+            "betrag": {
+              "minuten": 457,
+              "basis": 228.5,
+              "brutto": 248.5,
+              "abzuege": 35,
+              "netto": 213.5
+            }
+          },
+          "ist": {
+            "person": "Luca Meier",
+            "login": "luca.meier",
+            "monat": "2026-12",
+            "erstelltVon": "Elena Rossi",
+            "stand": "2026-12-11 09:02 +01:00",
+            "eingabe": {
+              "arbeitgeber": "M450-AUTO Testfirma",
+              "modell": "Stundenlohn",
+              "ansatz": 30,
+              "korrektur": 0,
+              "zulagen": 20,
+              "sozialbeitraege": 35,
+              "pensionskasse": 0,
+              "versicherung": 0,
+              "steuer": 0,
+              "weitere": 0,
+              "bemerkung": "M450-AUTO AB-06",
+              "definitiv": false
+            },
+            "betrag": {
+              "minuten": 457,
+              "basis": 228.5,
+              "brutto": 248.5,
+              "abzuege": 35,
+              "netto": 213.5
+            }
+          },
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "MA-01",
+      "status": "bestanden",
+      "dauer": 17,
+      "schritte": [
+        {
+          "name": "Abschluss laufender Monat",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Nur vollständig vergangene Monate können abgeschlossen werden.",
+          "ok": true
+        },
+        {
+          "name": "Meldung",
+          "soll": "…vollständig vergangene Monate…",
+          "ist": "Nur vollständig vergangene Monate können abgeschlossen werden.",
+          "ok": true
+        },
+        {
+          "name": "Monat offen (closed)",
+          "soll": false,
+          "ist": false,
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "MA-02",
+      "status": "nicht ausgeführt",
+      "dauer": 0,
+      "schritte": [],
+      "notizen": [
+        "Nur gegen lokale Instanz: der Fall verändert Abschlüsse, Projektleitungen oder Passwörter, die sich auf dem gemeinsamen Testserver nicht sicher zurücksetzen lassen (Annahme A5)."
+      ]
+    },
+    {
+      "id": "AN-01",
+      "status": "bestanden",
+      "dauer": 535,
+      "schritte": [
+        {
+          "name": "Bestehendes Login, falsches Passwort",
+          "soll": "HTTP 401",
+          "ist": "HTTP 401 · Login oder Passwort stimmt nicht.",
+          "ok": true
+        },
+        {
+          "name": "Unbekanntes Login",
+          "soll": "HTTP 401",
+          "ist": "HTTP 401 · Login oder Passwort stimmt nicht.",
+          "ok": true
+        },
+        {
+          "name": "Meldungen identisch",
+          "soll": "Login oder Passwort stimmt nicht.",
+          "ist": "Login oder Passwort stimmt nicht.",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "AN-02",
+      "status": "bestanden",
+      "dauer": 73,
+      "schritte": [
+        {
+          "name": "Versuche 1–10",
+          "soll": [
+            401,
+            401,
+            401,
+            401,
+            401,
+            401,
+            401,
+            401,
+            401,
+            401
+          ],
+          "ist": [
+            401,
+            401,
+            401,
+            401,
+            401,
+            401,
+            401,
+            401,
+            401,
+            401
+          ],
+          "ok": true
+        },
+        {
+          "name": "Versuch 11",
+          "soll": "HTTP 429",
+          "ist": "HTTP 429 · Zu viele Anmeldeversuche. In zwei Minuten erneut versuchen.",
+          "ok": true
+        },
+        {
+          "name": "Meldung Versuch 11",
+          "soll": "Hinweis auf Sperre/Wartezeit",
+          "ist": "Zu viele Anmeldeversuche. In zwei Minuten erneut versuchen.",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "AN-03",
+      "status": "bestanden",
+      "dauer": 580,
+      "schritte": [
+        {
+          "name": "HttpOnly",
+          "soll": "httponly",
+          "ist": "max-age=43200, path=/, secure, samesite=strict, httponly",
+          "ok": true
+        },
+        {
+          "name": "SameSite=Strict",
+          "soll": "samesite=strict",
+          "ist": "max-age=43200, path=/, secure, samesite=strict, httponly",
+          "ok": true
+        },
+        {
+          "name": "Secure",
+          "soll": "secure",
+          "ist": "max-age=43200, path=/, secure, samesite=strict, httponly",
+          "ok": true
+        },
+        {
+          "name": "Vor Abmelden",
+          "soll": "HTTP 200",
+          "ist": "HTTP 200",
+          "ok": true
+        },
+        {
+          "name": "Abmelden",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Alte Sitzung nach Abmelden",
+          "soll": "HTTP 401",
+          "ist": "HTTP 401",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "AN-04",
+      "status": "bestanden",
+      "dauer": 24,
+      "schritte": [
+        {
+          "name": "API Cache-Control",
+          "soll": "no-store",
+          "ist": "no-store",
+          "ok": true
+        },
+        {
+          "name": "CSP frame-ancestors (Startseite)",
+          "soll": "frame-ancestors 'none'",
+          "ist": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+          "ok": true
+        },
+        {
+          "name": "nosniff (API)",
+          "soll": "nosniff",
+          "ist": "nosniff",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "AN-05",
+      "status": "nicht ausgeführt",
+      "dauer": 0,
+      "schritte": [],
+      "notizen": [
+        "Nur gegen lokale Instanz: der Fall verändert Abschlüsse, Projektleitungen oder Passwörter, die sich auf dem gemeinsamen Testserver nicht sicher zurücksetzen lassen (Annahme A5)."
+      ]
+    },
+    {
+      "id": "AN-06",
+      "status": "bestanden",
+      "dauer": 16,
+      "schritte": [
+        {
+          "name": "Anmeldung mit Demopasswort",
+          "soll": "HTTP 403",
+          "ist": "HTTP 403 · Für den Gerätezugriff das Demopasswort zuerst lokal durch ein persönliches Passwort ersetzen.",
+          "ok": true
+        },
+        {
+          "name": "Hinweis",
+          "soll": "Hinweis auf Demopasswort",
+          "ist": "Für den Gerätezugriff das Demopasswort zuerst lokal durch ein persönliches Passwort ersetzen.",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "LT-01",
+      "status": "bestanden",
+      "dauer": 13904,
+      "schritte": [
+        {
+          "name": "Angemeldete Lastkonten",
+          "soll": 20,
+          "ist": 20,
+          "ok": true
+        },
+        {
+          "name": "p95 Lesen",
+          "soll": "≤ 2000 ms",
+          "ist": "148 ms",
+          "ok": true
+        },
+        {
+          "name": "p95 Schreiben",
+          "soll": "≤ 2000 ms",
+          "ist": "208 ms",
+          "ok": true
+        },
+        {
+          "name": "Maximale Einzelantwort",
+          "soll": "≤ 5000 ms",
+          "ist": "253 ms",
+          "ok": true
+        },
+        {
+          "name": "Fehler/Abbrüche",
+          "soll": 0,
+          "ist": 0,
+          "ok": true
+        },
+        {
+          "name": "Buchungen nach Speichern nicht lesbar",
+          "soll": 0,
+          "ist": 0,
+          "ok": true
+        },
+        {
+          "name": "Restbuchungen nach Test (Summe über alle Personen)",
+          "soll": 0,
+          "ist": 0,
+          "ok": true
+        }
+      ],
+      "notizen": [
+        "20 Personen × 3 Durchgänge = 300 Aufrufe in 1898 ms (158.1 Aufrufe/s), Testtag 2026-12-01",
+        "Anmeldung der Lastkonten (gleichzeitig, nicht Teil dieses Solls): n=20, p50 6263 ms, p95 11412 ms, max 11718 ms",
+        "Lesen: n=120, p50 52 ms, p95 148 ms, max 166 ms",
+        "Schreiben: n=180, p50 156 ms, p95 208 ms, max 253 ms"
+      ]
+    },
+    {
+      "id": "LT-02",
+      "status": "bestanden",
+      "dauer": 75,
+      "schritte": [
+        {
+          "name": "Anzahl angenommen",
+          "soll": 1,
+          "ist": 1,
+          "ok": true
+        },
+        {
+          "name": "Abgewiesene mit Konfliktmeldung",
+          "soll": "9× 400 «überschneidet»",
+          "ist": "204,400,400,400,400,400,400,400,400,400",
+          "ok": true
+        },
+        {
+          "name": "Gespeicherte Buchungen im Fenster",
+          "soll": 1,
+          "ist": 1,
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "LT-03",
+      "status": "bestanden",
+      "dauer": 57,
+      "schritte": [
+        {
+          "name": "Projektbericht Aufruf 1",
+          "soll": "HTTP 200, ≤ 2000 ms",
+          "ist": "HTTP 200, 8 ms",
+          "ok": true
+        },
+        {
+          "name": "Projektbericht Aufruf 2",
+          "soll": "HTTP 200, ≤ 2000 ms",
+          "ist": "HTTP 200, 7 ms",
+          "ok": true
+        },
+        {
+          "name": "Projektbericht Aufruf 3",
+          "soll": "HTTP 200, ≤ 2000 ms",
+          "ist": "HTTP 200, 13 ms",
+          "ok": true
+        },
+        {
+          "name": "Projektbericht Aufruf 4",
+          "soll": "HTTP 200, ≤ 2000 ms",
+          "ist": "HTTP 200, 8 ms",
+          "ok": true
+        },
+        {
+          "name": "Projektbericht Aufruf 5",
+          "soll": "HTTP 200, ≤ 2000 ms",
+          "ist": "HTTP 200, 10 ms",
+          "ok": true
+        },
+        {
+          "name": "Eigenes Journal",
+          "soll": "HTTP 200, ≤ 2000 ms",
+          "ist": "HTTP 200, 9 ms",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "LT-04",
+      "status": "Abweichung",
+      "dauer": 12329,
+      "schritte": [
+        {
+          "name": "Einzelanmeldung ohne Last",
+          "soll": "HTTP 204, ≤ 2000 ms",
+          "ist": "HTTP 204, 590 ms",
+          "ok": true
+        },
+        {
+          "name": "Erfolgreiche Anmeldungen",
+          "soll": 20,
+          "ist": 20,
+          "ok": true
+        },
+        {
+          "name": "p95 Anmeldung unter Last",
+          "soll": "≤ 3000 ms",
+          "ist": "11474 ms",
+          "ok": false
+        }
+      ],
+      "notizen": [
+        "Gleichzeitige Anmeldung: n=20, p50 6005 ms, p95 11474 ms, max 11597 ms"
+      ]
+    }
+  ]
+}
