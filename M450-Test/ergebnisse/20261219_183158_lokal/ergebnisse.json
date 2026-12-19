@@ -1,0 +1,1445 @@
+{
+  "kopf": {
+    "laufId": "20261219_183158_lokal",
+    "angaben": {
+      "Testobjekt": "Tempus 1.1.0 (Quellstand bc47d2c)",
+      "Ziel": "http://127.0.0.1:5184 (Login-Schema lokal)",
+      "Beginn / Ende": "2026-12-19T18:31:58.925Z / 2026-12-19T18:33:04.368Z",
+      "Testrechner": "DESKTOP-4N8V83S · win32 · Node v22.14.0",
+      "Ausgelieferte Oberfläche = Repository (SHA-256)": "index.html: ja; tempus.js: ja; tempus.css: ja",
+      "Serverdatum (heute)": "2026-12-19",
+      "Aufruf": "node run.mjs --nur ZE-08,ZE-09,ZE-10,AB-08,AB-09,AB-10,AB-11,AB-12,RR-12,RR-13,FE-17,FE-18,FE-19,FE-20,FE-21,FE-22,FE-23,MA-03,AN-07",
+      "Aufräumen nach dem Lauf": "keine Restspuren gefunden"
+    }
+  },
+  "faelle": [
+    {
+      "id": "ZE-08",
+      "status": "bestanden",
+      "dauer": 63109,
+      "schritte": [
+        {
+          "name": "Uhr starten",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Buchung 19:22–19:33 überschneidet Uhr ab 19:32",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Dieser Zeitraum überschneidet sich mit der laufenden Stempeluhr.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nennt die Stempeluhr",
+          "soll": "…laufenden Stempeluhr…",
+          "ist": "Dieser Zeitraum überschneidet sich mit der laufenden Stempeluhr.",
+          "ok": true
+        },
+        {
+          "name": "Buchung 19:22–19:32 endet beim Uhrstart",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Uhr läuft unverändert weiter",
+          "soll": "2026-12-19 19:32",
+          "ist": "2026-12-19 19:32",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "ZE-09",
+      "status": "bestanden",
+      "dauer": 138,
+      "schritte": [
+        {
+          "name": "Ausgangszustand: Uhr läuft seit gestern 22:00",
+          "soll": "2026-12-18 22:00",
+          "ist": "2026-12-18 22:00",
+          "ok": true
+        },
+        {
+          "name": "Stopp mit 15 min Pause",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Über Mitternacht ohne Pause stoppen und die Pause anschliessend am richtigen Tag nachtragen.",
+          "ok": true
+        },
+        {
+          "name": "Meldung",
+          "soll": "…ohne Pause stoppen…",
+          "ist": "Über Mitternacht ohne Pause stoppen und die Pause anschliessend am richtigen Tag nachtragen.",
+          "ok": true
+        },
+        {
+          "name": "Stopp ohne Pause",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Buchungen nach Stopp",
+          "soll": [
+            "2026-12-18 22:00–24:00",
+            "2026-12-19 00:00–…"
+          ],
+          "ist": [
+            "2026-12-18 22:00–24:00",
+            "2026-12-19 00:00–19:33"
+          ],
+          "ok": true
+        },
+        {
+          "name": "Uhr gestoppt",
+          "soll": null,
+          "ist": null,
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "ZE-10",
+      "status": "bestanden",
+      "dauer": 30,
+      "schritte": [
+        {
+          "name": "Buchung erfassen",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Buchung löschen",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Neuester Eintrag",
+          "soll": "Arbeitszeit gelöscht · 2026-12-18, Buchung 1897",
+          "ist": "Arbeitszeit gelöscht · 2026-12-18, Buchung 1897",
+          "ok": true
+        },
+        {
+          "name": "Zweitneuester Eintrag",
+          "soll": "Arbeitszeit erfasst · 2026-12-18 07:00–07:30, 0 min Pause",
+          "ist": "Arbeitszeit erfasst · 2026-12-18 07:00–07:30, 0 min Pause",
+          "ok": true
+        },
+        {
+          "name": "Handelnde Person",
+          "soll": "Nora Keller",
+          "ist": "Nora Keller",
+          "ok": true
+        },
+        {
+          "name": "Zeitpunkt mit Datum, Uhrzeit und Zeitzone",
+          "soll": "yyyy-MM-dd HH:mm:ss ±hh:mm",
+          "ist": "2026-12-19 19:33:03 +01:00",
+          "ok": true
+        },
+        {
+          "name": "Absteigend sortiert",
+          "soll": "jeder Zeitpunkt ≥ dem nächsten",
+          "ist": "absteigend",
+          "ok": true
+        },
+        {
+          "name": "Anzahl Einträge (höchstens 50)",
+          "soll": "≤ 50",
+          "ist": 50,
+          "ok": true
+        },
+        {
+          "name": "HR sieht dasselbe Protokoll (Recht auf das Personenjournal)",
+          "soll": [
+            {
+              "at": "2026-12-19 19:33:03 +01:00",
+              "actor": "Nora Keller",
+              "action": "Arbeitszeit gelöscht · 2026-12-18, Buchung 1897"
+            },
+            {
+              "at": "2026-12-19 19:33:03 +01:00",
+              "actor": "Nora Keller",
+              "action": "Arbeitszeit erfasst · 2026-12-18 07:00–07:30, 0 min Pause"
+            },
+            {
+              "at": "2026-12-19 19:33:03 +01:00",
+              "actor": "Nora Keller",
+              "action": "Arbeitszeit gelöscht · 2026-12-19, Buchung 1898"
+            },
+            {
+              "at": "2026-12-19 19:33:03 +01:00",
+              "actor": "Nora Keller",
+              "action": "Arbeitszeit gelöscht · 2026-12-18, Buchung 1897"
+            },
+            {
+              "at": "2026-12-19 19:33:03 +01:00",
+              "actor": "Nora Keller",
+              "action": "Stempeluhr gestoppt und verbucht"
+            }
+          ],
+          "ist": [
+            {
+              "at": "2026-12-19 19:33:03 +01:00",
+              "actor": "Nora Keller",
+              "action": "Arbeitszeit gelöscht · 2026-12-18, Buchung 1897"
+            },
+            {
+              "at": "2026-12-19 19:33:03 +01:00",
+              "actor": "Nora Keller",
+              "action": "Arbeitszeit erfasst · 2026-12-18 07:00–07:30, 0 min Pause"
+            },
+            {
+              "at": "2026-12-19 19:33:03 +01:00",
+              "actor": "Nora Keller",
+              "action": "Arbeitszeit gelöscht · 2026-12-19, Buchung 1898"
+            },
+            {
+              "at": "2026-12-19 19:33:03 +01:00",
+              "actor": "Nora Keller",
+              "action": "Arbeitszeit gelöscht · 2026-12-18, Buchung 1897"
+            },
+            {
+              "at": "2026-12-19 19:33:03 +01:00",
+              "actor": "Nora Keller",
+              "action": "Stempeluhr gestoppt und verbucht"
+            }
+          ],
+          "ok": true
+        }
+      ],
+      "notizen": [
+        "Protokoll der Mitarbeit enthält 50 Einträge (Grenze 50 laut F17)"
+      ]
+    },
+    {
+      "id": "AB-08",
+      "status": "bestanden",
+      "dauer": 111,
+      "schritte": [
+        {
+          "name": "Antrag stellen",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Beantragt wirkt nicht auf Bilanz",
+          "soll": {
+            "carry": -930,
+            "actual": 0,
+            "target": 3840,
+            "credit": 0,
+            "planned": 6720,
+            "delta": -3840,
+            "balance": -4770
+          },
+          "ist": {
+            "carry": -930,
+            "actual": 0,
+            "target": 3840,
+            "credit": 0,
+            "planned": 6720,
+            "delta": -3840,
+            "balance": -4770
+          },
+          "ok": true
+        },
+        {
+          "name": "HR bewilligt",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Tageszeile 2026-12-17: [Art, Soll, Gutschrift, Differenz]",
+          "soll": [
+            "Krankheit",
+            480,
+            480,
+            0
+          ],
+          "ist": [
+            "Krankheit",
+            480,
+            480,
+            0
+          ],
+          "ok": true
+        },
+        {
+          "name": "Monatssoll Delta",
+          "soll": 0,
+          "ist": 0,
+          "ok": true
+        },
+        {
+          "name": "Gutschrift Delta",
+          "soll": 480,
+          "ist": 480,
+          "ok": true
+        },
+        {
+          "name": "Monatsdifferenz Delta",
+          "soll": 480,
+          "ist": 480,
+          "ok": true
+        },
+        {
+          "name": "Endsaldo Delta",
+          "soll": 480,
+          "ist": 480,
+          "ok": true
+        },
+        {
+          "name": "HR-Liste = persönliche Auswertung",
+          "soll": {
+            "carry": -930,
+            "actual": 0,
+            "target": 3840,
+            "credit": 480,
+            "planned": 6720,
+            "delta": -3360,
+            "balance": -4290
+          },
+          "ist": {
+            "carry": -930,
+            "actual": 0,
+            "target": 3840,
+            "credit": 480,
+            "planned": 6720,
+            "delta": -3360,
+            "balance": -4290
+          },
+          "ok": true
+        },
+        {
+          "name": "HR-Liste unbezahlte Minuten Delta",
+          "soll": 0,
+          "ist": 0,
+          "ok": true
+        },
+        {
+          "name": "Buchung am Abwesenheitstag abgewiesen",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Für diesen Tag ist eine ganztägige Abwesenheit bewilligt.",
+          "ok": true
+        },
+        {
+          "name": "Nach Widerruf wieder Ausgangswerte",
+          "soll": {
+            "carry": -930,
+            "actual": 0,
+            "target": 3840,
+            "credit": 0,
+            "planned": 6720,
+            "delta": -3840,
+            "balance": -4770
+          },
+          "ist": {
+            "carry": -930,
+            "actual": 0,
+            "target": 3840,
+            "credit": 0,
+            "planned": 6720,
+            "delta": -3840,
+            "balance": -4770
+          },
+          "ok": true
+        }
+      ],
+      "notizen": [
+        "Testtag 2026-12-17, Tagesplan 480 min; Orakel ohne Absenz {\"soll\":480,\"arbeit\":0,\"gutschrift\":0,\"differenz\":-480}, mit Krankheit {\"soll\":480,\"arbeit\":0,\"gutschrift\":480,\"differenz\":0}"
+      ]
+    },
+    {
+      "id": "AB-09",
+      "status": "bestanden",
+      "dauer": 121,
+      "schritte": [
+        {
+          "name": "Antrag stellen",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Beantragt wirkt nicht auf Bilanz",
+          "soll": {
+            "carry": -930,
+            "actual": 0,
+            "target": 3840,
+            "credit": 0,
+            "planned": 6720,
+            "delta": -3840,
+            "balance": -4770
+          },
+          "ist": {
+            "carry": -930,
+            "actual": 0,
+            "target": 3840,
+            "credit": 0,
+            "planned": 6720,
+            "delta": -3840,
+            "balance": -4770
+          },
+          "ok": true
+        },
+        {
+          "name": "HR bewilligt",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Tageszeile 2026-12-17: [Art, Soll, Gutschrift, Differenz]",
+          "soll": [
+            "Sabbatical",
+            0,
+            0,
+            0
+          ],
+          "ist": [
+            "Sabbatical",
+            0,
+            0,
+            0
+          ],
+          "ok": true
+        },
+        {
+          "name": "Monatssoll Delta",
+          "soll": -480,
+          "ist": -480,
+          "ok": true
+        },
+        {
+          "name": "Gutschrift Delta",
+          "soll": 0,
+          "ist": 0,
+          "ok": true
+        },
+        {
+          "name": "Monatsdifferenz Delta",
+          "soll": 480,
+          "ist": 480,
+          "ok": true
+        },
+        {
+          "name": "Endsaldo Delta",
+          "soll": 480,
+          "ist": 480,
+          "ok": true
+        },
+        {
+          "name": "HR-Liste = persönliche Auswertung",
+          "soll": {
+            "carry": -930,
+            "actual": 0,
+            "target": 3360,
+            "credit": 0,
+            "planned": 6240,
+            "delta": -3360,
+            "balance": -4290
+          },
+          "ist": {
+            "carry": -930,
+            "actual": 0,
+            "target": 3360,
+            "credit": 0,
+            "planned": 6240,
+            "delta": -3360,
+            "balance": -4290
+          },
+          "ok": true
+        },
+        {
+          "name": "HR-Liste unbezahlte Minuten Delta",
+          "soll": 480,
+          "ist": 480,
+          "ok": true
+        },
+        {
+          "name": "Buchung am Abwesenheitstag abgewiesen",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Für diesen Tag ist eine ganztägige Abwesenheit bewilligt.",
+          "ok": true
+        },
+        {
+          "name": "Nach Widerruf wieder Ausgangswerte",
+          "soll": {
+            "carry": -930,
+            "actual": 0,
+            "target": 3840,
+            "credit": 0,
+            "planned": 6720,
+            "delta": -3840,
+            "balance": -4770
+          },
+          "ist": {
+            "carry": -930,
+            "actual": 0,
+            "target": 3840,
+            "credit": 0,
+            "planned": 6720,
+            "delta": -3840,
+            "balance": -4770
+          },
+          "ok": true
+        }
+      ],
+      "notizen": [
+        "Testtag 2026-12-17, Tagesplan 480 min; Orakel ohne Absenz {\"soll\":480,\"arbeit\":0,\"gutschrift\":0,\"differenz\":-480}, mit Sabbatical {\"soll\":0,\"arbeit\":0,\"gutschrift\":0,\"differenz\":0}"
+      ]
+    },
+    {
+      "id": "AB-10",
+      "status": "bestanden",
+      "dauer": 5,
+      "schritte": [
+        {
+          "name": "Soll bis Stichtag (heute)",
+          "soll": 3840,
+          "ist": 3840,
+          "ok": true
+        },
+        {
+          "name": "Soll ganzer Monat (Monatsvorschau)",
+          "soll": 6720,
+          "ist": 6720,
+          "ok": true
+        },
+        {
+          "name": "Tage nach heute ohne Differenz",
+          "soll": "12 Tage mit Differenz null",
+          "ist": "12 Tage mit Differenz null",
+          "ok": true
+        },
+        {
+          "name": "Tage bis heute mit Differenz",
+          "soll": 19,
+          "ist": 19,
+          "ok": true
+        },
+        {
+          "name": "Σ Tagesdifferenzen = Monatsdifferenz",
+          "soll": -3840,
+          "ist": -3840,
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "AB-11",
+      "status": "bestanden",
+      "dauer": 296,
+      "schritte": [
+        {
+          "name": "Administration legt Konto an",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Buchung 2026-11-03 08:00–15:30",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Ferien 2026-11-02 beantragt",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "HR bewilligt",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Vormonat Arbeit / Gutschrift",
+          "soll": [
+            450,
+            30
+          ],
+          "ist": [
+            450,
+            30
+          ],
+          "ok": true
+        },
+        {
+          "name": "Lohnblatt-Entwurf speichern",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Abnahmebeispiel F21 [Minuten, Grundlohn, Brutto, Netto]",
+          "soll": [
+            480,
+            240,
+            260,
+            225
+          ],
+          "ist": [
+            480,
+            240,
+            260,
+            225
+          ],
+          "ok": true
+        },
+        {
+          "name": "Orakel = Abnahmebeispiel",
+          "soll": [
+            480,
+            240,
+            260,
+            225
+          ],
+          "ist": [
+            480,
+            240,
+            260,
+            225
+          ],
+          "ok": true
+        },
+        {
+          "name": "Definitiv ohne Monatsabschluss",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Für ein definitives Lohnblatt muss der Zeitmonat abgeschlossen sein.",
+          "ok": true
+        },
+        {
+          "name": "Monat 2026-11 abschliessen",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Definitiv speichern",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Stand definitiv, Beträge unverändert",
+          "soll": [
+            true,
+            225
+          ],
+          "ist": [
+            true,
+            225
+          ],
+          "ok": true
+        },
+        {
+          "name": "Definitives Lohnblatt erneut speichern (geschützt)",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Das definitive Lohnblatt zuerst wieder öffnen.",
+          "ok": true
+        },
+        {
+          "name": "Lohnblatt wieder öffnen",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Monat 2026-11 wieder öffnen",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "HR bewilligt Ferien 2026-12-02",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "HR bewilligt Gleitzeitabbau 2026-12-03",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "F11 Ferien 2026-12-02 bei 8 h Plan [Soll, Gutschrift, Differenz]",
+          "soll": [
+            480,
+            480,
+            0
+          ],
+          "ist": [
+            480,
+            480,
+            0
+          ],
+          "ok": true
+        },
+        {
+          "name": "F11 Gleitzeitabbau 2026-12-03 bei 8 h Plan [Soll, Gutschrift, Differenz]",
+          "soll": [
+            480,
+            0,
+            -480
+          ],
+          "ist": [
+            480,
+            0,
+            -480
+          ],
+          "ok": true
+        }
+      ],
+      "notizen": [
+        "Konto m450-auto-abn-83348 (id 51) bleibt in der lokalen Kopie bestehen; Montag 2026-11-02, Dienstag 2026-11-03"
+      ]
+    },
+    {
+      "id": "AB-12",
+      "status": "bestanden",
+      "dauer": 145,
+      "schritte": [
+        {
+          "name": "Konto anlegen",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Neuer Plan ab 2026-12-10 (Mo–Fr 240)",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Monatssoll bis heute (nachgerechnet aus beiden Plänen)",
+          "soll": 5040,
+          "ist": 5040,
+          "ok": true
+        },
+        {
+          "name": "Arbeitstage vor dem Plandatum: Soll",
+          "soll": "alle 480",
+          "ist": "480",
+          "ok": true
+        },
+        {
+          "name": "Arbeitstage ab dem Plandatum: Soll",
+          "soll": "alle 240",
+          "ist": "240",
+          "ok": true
+        },
+        {
+          "name": "Plan vor Eintritt",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Pensum beginnt vor dem Eintritt.",
+          "ok": true
+        },
+        {
+          "name": "Vormonat 2026-11 abschliessen",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Plan mit Wirkung auf abgeschlossenen Monat",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Der Zeitraum enthält einen abgeschlossenen Monat.",
+          "ok": true
+        },
+        {
+          "name": "Meldung",
+          "soll": "…abgeschlossenen Monat…",
+          "ist": "Der Zeitraum enthält einen abgeschlossenen Monat.",
+          "ok": true
+        },
+        {
+          "name": "Pläne danach unverändert",
+          "soll": 2,
+          "ist": 2,
+          "ok": true
+        }
+      ],
+      "notizen": [
+        "Konto m450-auto-plan-83645 (id 52) bleibt in der lokalen Kopie bestehen"
+      ]
+    },
+    {
+      "id": "RR-12",
+      "status": "Abweichung",
+      "dauer": 46,
+      "schritte": [
+        {
+          "name": "Administration schliesst 2026-10 der HR-Person ab",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Administration schliesst 2026-11 der HR-Person ab",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Administration speichert definitives Lohnblatt 2026-11",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "HR öffnet eigenes definitives Lohnblatt",
+          "soll": "HTTP 403",
+          "ist": "HTTP 204",
+          "ok": false
+        },
+        {
+          "name": "Lohnblatt bleibt definitiv",
+          "soll": true,
+          "ist": false,
+          "ok": false
+        }
+      ],
+      "notizen": [
+        "Nach dem Versuch: definitiv=false, bearbeitet von Elena Rossi"
+      ]
+    },
+    {
+      "id": "RR-13",
+      "status": "bestanden",
+      "dauer": 29,
+      "schritte": [
+        {
+          "name": "Administration stellt eigenen Antrag",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Administration bewilligt eigenen Antrag",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Status",
+          "soll": "Bewilligt",
+          "ist": "Bewilligt",
+          "ok": true
+        },
+        {
+          "name": "Administration widerruft",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Status nach Widerruf",
+          "soll": "Widerrufen",
+          "ist": "Widerrufen",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "FE-17",
+      "status": "bestanden",
+      "dauer": 32,
+      "schritte": [
+        {
+          "name": "Erster Antrag",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Überlappender Antrag",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Der Zeitraum überschneidet sich mit einer bestehenden Abwesenheit.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nennt Überschneidung",
+          "soll": "…überschneidet…",
+          "ist": "Der Zeitraum überschneidet sich mit einer bestehenden Abwesenheit.",
+          "ok": true
+        },
+        {
+          "name": "Gespeicherte Daten unverändert",
+          "soll": "identisch",
+          "ist": "identisch",
+          "ok": true
+        },
+        {
+          "name": "Eigenen offenen Antrag zurückziehen",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Status",
+          "soll": "Zurückgezogen",
+          "ist": "Zurückgezogen",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "FE-18",
+      "status": "bestanden",
+      "dauer": 38,
+      "schritte": [
+        {
+          "name": "Abweisung",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Arbeitstag liegt ausserhalb des zulässigen Zeitraums.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nennt Ursache",
+          "soll": "Meldung passend zu /Zeitraum|Eintritt/",
+          "ist": "Arbeitstag liegt ausserhalb des zulässigen Zeitraums.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nicht technisch",
+          "soll": "verständlicher deutscher Text",
+          "ist": "Arbeitstag liegt ausserhalb des zulässigen Zeitraums.",
+          "ok": true
+        },
+        {
+          "name": "Gespeicherte Daten unverändert",
+          "soll": "identisch",
+          "ist": "identisch",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "FE-19",
+      "status": "bestanden",
+      "dauer": 33,
+      "schritte": [
+        {
+          "name": "Abweisung",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Das Ende liegt in der Zukunft.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nennt Ursache",
+          "soll": "Meldung passend zu /Zukunft/",
+          "ist": "Das Ende liegt in der Zukunft.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nicht technisch",
+          "soll": "verständlicher deutscher Text",
+          "ist": "Das Ende liegt in der Zukunft.",
+          "ok": true
+        },
+        {
+          "name": "Gespeicherte Daten unverändert",
+          "soll": "identisch",
+          "ist": "identisch",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "FE-20",
+      "status": "bestanden",
+      "dauer": 39,
+      "schritte": [
+        {
+          "name": "Abweisung",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Abwesenheitszeitraum ungültig.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nennt Ursache",
+          "soll": "Meldung passend zu /ungültig|Eintritt/",
+          "ist": "Abwesenheitszeitraum ungültig.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nicht technisch",
+          "soll": "verständlicher deutscher Text",
+          "ist": "Abwesenheitszeitraum ungültig.",
+          "ok": true
+        },
+        {
+          "name": "Gespeicherte Daten unverändert",
+          "soll": "identisch",
+          "ist": "identisch",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "FE-21",
+      "status": "bestanden",
+      "dauer": 50,
+      "schritte": [
+        {
+          "name": "Antrag für Tag mit Buchung",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "HR bewilligt",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Im Zeitraum bestehen Arbeitsbuchungen. Zuerst durch die betreffende Person klären lassen.",
+          "ok": true
+        },
+        {
+          "name": "Meldung nennt die Arbeitsbuchungen",
+          "soll": "…Arbeitsbuchungen…",
+          "ist": "Im Zeitraum bestehen Arbeitsbuchungen. Zuerst durch die betreffende Person klären lassen.",
+          "ok": true
+        },
+        {
+          "name": "Gespeicherte Daten unverändert (Antrag weiter Beantragt)",
+          "soll": "identisch",
+          "ist": "identisch",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "FE-22",
+      "status": "bestanden",
+      "dauer": 18,
+      "schritte": [
+        {
+          "name": "Abzüge 100.01 bei Brutto 100.00",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Abzüge oder Korrekturen übersteigen den Bruttolohn.",
+          "ok": true
+        },
+        {
+          "name": "Abzüge 100.01 bei Brutto 100.00: Meldung",
+          "soll": "/übersteigen/",
+          "ist": "Abzüge oder Korrekturen übersteigen den Bruttolohn.",
+          "ok": true
+        },
+        {
+          "name": "Zulage 1 000 000.01",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Ungültiger Geldbetrag. Maximal zwei Dezimalstellen verwenden.",
+          "ok": true
+        },
+        {
+          "name": "Zulage 1 000 000.01: Meldung",
+          "soll": "/Geldbetrag/",
+          "ist": "Ungültiger Geldbetrag. Maximal zwei Dezimalstellen verwenden.",
+          "ok": true
+        },
+        {
+          "name": "Lohnmodell «Akkord»",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Lohnmodell unbekannt.",
+          "ok": true
+        },
+        {
+          "name": "Lohnmodell «Akkord»: Meldung",
+          "soll": "/Lohnmodell/",
+          "ist": "Lohnmodell unbekannt.",
+          "ok": true
+        },
+        {
+          "name": "Lohnblatt unverändert",
+          "soll": {
+            "person": "Luca Meier",
+            "login": "luca",
+            "monat": "2026-12",
+            "erstelltVon": "Elena Rossi",
+            "stand": "2026-12-19 19:22 +01:00",
+            "eingabe": {
+              "arbeitgeber": "M450-AUTO Testfirma",
+              "modell": "Stundenlohn",
+              "ansatz": 30,
+              "korrektur": 0,
+              "zulagen": 20,
+              "sozialbeitraege": 35,
+              "pensionskasse": 0,
+              "versicherung": 0,
+              "steuer": 0,
+              "weitere": 0,
+              "bemerkung": "M450-AUTO AB-06",
+              "definitiv": false
+            },
+            "betrag": {
+              "minuten": 457,
+              "basis": 228.5,
+              "brutto": 248.5,
+              "abzuege": 35,
+              "netto": 213.5
+            }
+          },
+          "ist": {
+            "person": "Luca Meier",
+            "login": "luca",
+            "monat": "2026-12",
+            "erstelltVon": "Elena Rossi",
+            "stand": "2026-12-19 19:22 +01:00",
+            "eingabe": {
+              "arbeitgeber": "M450-AUTO Testfirma",
+              "modell": "Stundenlohn",
+              "ansatz": 30,
+              "korrektur": 0,
+              "zulagen": 20,
+              "sozialbeitraege": 35,
+              "pensionskasse": 0,
+              "versicherung": 0,
+              "steuer": 0,
+              "weitere": 0,
+              "bemerkung": "M450-AUTO AB-06",
+              "definitiv": false
+            },
+            "betrag": {
+              "minuten": 457,
+              "basis": 228.5,
+              "brutto": 248.5,
+              "abzuege": 35,
+              "netto": 213.5
+            }
+          },
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "FE-23",
+      "status": "bestanden",
+      "dauer": 147,
+      "schritte": [
+        {
+          "name": "Login mit Umlaut «jürg.m»",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Login nur mit a–z, Ziffern, Punkt, Bindestrich und Unterstrich.",
+          "ok": true
+        },
+        {
+          "name": "Login mit Umlaut «jürg.m»: Meldung",
+          "soll": "/Login/",
+          "ist": "Login nur mit a–z, Ziffern, Punkt, Bindestrich und Unterstrich.",
+          "ok": true
+        },
+        {
+          "name": "Login mit Leerzeichen",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Login nur mit a–z, Ziffern, Punkt, Bindestrich und Unterstrich.",
+          "ok": true
+        },
+        {
+          "name": "Login mit Leerzeichen: Meldung",
+          "soll": "/Login/",
+          "ist": "Login nur mit a–z, Ziffern, Punkt, Bindestrich und Unterstrich.",
+          "ok": true
+        },
+        {
+          "name": "Login bereits vergeben (Teilzeit-Konto)",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Login bereits vergeben.",
+          "ok": true
+        },
+        {
+          "name": "Login bereits vergeben (Teilzeit-Konto): Meldung",
+          "soll": "/vergeben/",
+          "ist": "Login bereits vergeben.",
+          "ok": true
+        },
+        {
+          "name": "Anfangssaldo +600 001",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Anfangssaldo ausserhalb des Bereichs.",
+          "ok": true
+        },
+        {
+          "name": "Anfangssaldo +600 001: Meldung",
+          "soll": "/Anfangssaldo/",
+          "ist": "Anfangssaldo ausserhalb des Bereichs.",
+          "ok": true
+        },
+        {
+          "name": "Anfangssaldo −600 001",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Anfangssaldo ausserhalb des Bereichs.",
+          "ok": true
+        },
+        {
+          "name": "Anfangssaldo −600 001: Meldung",
+          "soll": "/Anfangssaldo/",
+          "ist": "Anfangssaldo ausserhalb des Bereichs.",
+          "ok": true
+        },
+        {
+          "name": "Passwort mit 9 Zeichen",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Passwort benötigt 10 bis 128 Zeichen.",
+          "ok": true
+        },
+        {
+          "name": "Passwort mit 9 Zeichen: Meldung",
+          "soll": "/Passwort/",
+          "ist": "Passwort benötigt 10 bis 128 Zeichen.",
+          "ok": true
+        },
+        {
+          "name": "Rolle «Chef»",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Rolle unbekannt.",
+          "ok": true
+        },
+        {
+          "name": "Rolle «Chef»: Meldung",
+          "soll": "/Rolle/",
+          "ist": "Rolle unbekannt.",
+          "ok": true
+        },
+        {
+          "name": "Wochenplan 2 401 min",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Sieben Tageswerte in Minuten angeben, zusammen höchstens 40 Stunden.",
+          "ok": true
+        },
+        {
+          "name": "Wochenplan 2 401 min: Meldung",
+          "soll": "/40 Stunden|Tageswerte/",
+          "ist": "Sieben Tageswerte in Minuten angeben, zusammen höchstens 40 Stunden.",
+          "ok": true
+        },
+        {
+          "name": "Tageswert 1 441 min",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Sieben Tageswerte in Minuten angeben, zusammen höchstens 40 Stunden.",
+          "ok": true
+        },
+        {
+          "name": "Tageswert 1 441 min: Meldung",
+          "soll": "/Tageswerte/",
+          "ist": "Sieben Tageswerte in Minuten angeben, zusammen höchstens 40 Stunden.",
+          "ok": true
+        },
+        {
+          "name": "Wochenplan mit 6 Werten",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Sieben Tageswerte in Minuten angeben, zusammen höchstens 40 Stunden.",
+          "ok": true
+        },
+        {
+          "name": "Wochenplan mit 6 Werten: Meldung",
+          "soll": "/Sieben|Tageswerte/",
+          "ist": "Sieben Tageswerte in Minuten angeben, zusammen höchstens 40 Stunden.",
+          "ok": true
+        },
+        {
+          "name": "Projekt «BETRIEB & SUPPORT» (Name schon vorhanden)",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Projektname bereits vorhanden.",
+          "ok": true
+        },
+        {
+          "name": "Projekt: Meldung",
+          "soll": "…bereits vorhanden…",
+          "ist": "Projektname bereits vorhanden.",
+          "ok": true
+        },
+        {
+          "name": "Konten unverändert",
+          "soll": 52,
+          "ist": 52,
+          "ok": true
+        },
+        {
+          "name": "Projekte unverändert",
+          "soll": [
+            {
+              "id": 2,
+              "name": "Betrieb & Support",
+              "leadId": 6
+            },
+            {
+              "id": 3,
+              "name": "Interne Weiterbildung",
+              "leadId": 6
+            },
+            {
+              "id": 1,
+              "name": "Kundenportal",
+              "leadId": 3
+            }
+          ],
+          "ist": [
+            {
+              "id": 2,
+              "name": "Betrieb & Support",
+              "leadId": 6
+            },
+            {
+              "id": 3,
+              "name": "Interne Weiterbildung",
+              "leadId": 6
+            },
+            {
+              "id": 1,
+              "name": "Kundenportal",
+              "leadId": 3
+            }
+          ],
+          "ok": true
+        },
+        {
+          "name": "Gültig: Login mit Punkt, Bindestrich, Unterstrich, Anfangssaldo +600 000, Wochenplan genau 2 400 min",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Neues Konto mit Anfangssaldo 600 000",
+          "soll": 600000,
+          "ist": 600000,
+          "ok": true
+        }
+      ],
+      "notizen": [
+        "Gültiges Testkonto m450-auto_k.84081-1 bleibt in der lokalen Kopie bestehen"
+      ]
+    },
+    {
+      "id": "MA-03",
+      "status": "bestanden",
+      "dauer": 28,
+      "schritte": [
+        {
+          "name": "Ferienantrag 2026-10-01 (offen)",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Abschluss 2026-10 mit offenem Antrag",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Zuerst offene Anträge oder die laufende Stempeluhr klären.",
+          "ok": true
+        },
+        {
+          "name": "Meldung",
+          "soll": "…offene Anträge…",
+          "ist": "Zuerst offene Anträge oder die laufende Stempeluhr klären.",
+          "ok": true
+        },
+        {
+          "name": "Monat bleibt offen",
+          "soll": false,
+          "ist": false,
+          "ok": true
+        },
+        {
+          "name": "Abschluss 2026-09 (vor Eintritt 2026-10-01)",
+          "soll": "HTTP 400",
+          "ist": "HTTP 400 · Monat liegt vor dem Eintritt.",
+          "ok": true
+        },
+        {
+          "name": "Meldung vor Eintritt",
+          "soll": "…vor dem Eintritt…",
+          "ist": "Monat liegt vor dem Eintritt.",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    },
+    {
+      "id": "AN-07",
+      "status": "Abweichung",
+      "dauer": 25,
+      "schritte": [
+        {
+          "name": "Fremde Host-Kopfzeile «angreifer.example»",
+          "soll": "HTTP 4xx, keine Tempus-Seite",
+          "ist": "HTTP 400, Tempus-Seite nein",
+          "ok": true
+        },
+        {
+          "name": "CSP enthält default-src self",
+          "soll": "default-src self",
+          "ist": "default-src 'self'",
+          "ok": false
+        },
+        {
+          "name": "CSP enthält script-src self",
+          "soll": "script-src self",
+          "ist": "script-src 'self'",
+          "ok": false
+        },
+        {
+          "name": "CSP enthält connect-src self",
+          "soll": "connect-src self",
+          "ist": "connect-src 'self'",
+          "ok": false
+        },
+        {
+          "name": "CSP enthält frame-ancestors none",
+          "soll": "frame-ancestors none",
+          "ist": "frame-ancestors 'none'",
+          "ok": false
+        },
+        {
+          "name": "CSP enthält base-uri none",
+          "soll": "base-uri none",
+          "ist": "base-uri 'none'",
+          "ok": false
+        },
+        {
+          "name": "CSP enthält form-action self",
+          "soll": "form-action self",
+          "ist": "form-action 'self'",
+          "ok": false
+        },
+        {
+          "name": "Startseite nosniff",
+          "soll": "nosniff",
+          "ist": "nosniff",
+          "ok": true
+        },
+        {
+          "name": "401-Antwort Cache-Control",
+          "soll": "no-store",
+          "ist": "HTTP 401, no-store",
+          "ok": true
+        },
+        {
+          "name": "403-Antwort Cache-Control",
+          "soll": "no-store",
+          "ist": "HTTP 403, no-store",
+          "ok": true
+        }
+      ],
+      "notizen": []
+    }
+  ]
+}

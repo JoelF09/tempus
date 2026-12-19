@@ -1,7 +1,7 @@
 ﻿// R1 Abrechnung (Prio 1): Projektsumme/Monatstotal nach Korrektur, Gleitzeit Teilzeit, Abwesenheiten, Lohnblatt, HR-Liste.
 import { Sitzung } from "../lib/http.mjs";
 import { M } from "../lib/kontext.mjs";
-import { tageswert, lohn, monatssoll, vormonat, gleich } from "../lib/werkzeug.mjs";
+import { tageswert, lohn, monatssoll, vormonat, gleich, wochentag, plusTage } from "../lib/werkzeug.mjs";
 
 const basis = { risiko: "R1 Abrechnung", prio: 1, methode: "API-Systemtest mit unabhängig nachgerechneten Sollwerten (Delta- und Absolutvergleich)" };
 const projektMin = (bericht, pid) => bericht.projekte.find((p) => p.id === pid)?.minuten ?? 0;
@@ -185,6 +185,109 @@ export default [
         }
         f.pruefe(`${monat}: ${liste.length} Personen konsistent`, "alle konsistent", fehler.length ? fehler.join("; ") : "alle konsistent");
       }
+    },
+  },
+  abwesenheitsFall("AB-08", "Krankheit", "Gutschrift = Tagesplan, Tagesdifferenz 0"),
+  abwesenheitsFall("AB-09", "Sabbatical", "Soll 0, Gutschrift 0, unbezahlte Minuten in HR-Liste = Tagesplan"),
+  {
+    ...basis, id: "AB-10", anforderung: "F08, F12",
+    titel: "Monatsvorschau: Soll bis heute und Soll des ganzen Monats getrennt, zukünftige Tage ohne Differenz", rolle: "Mitarbeit Teilzeit",
+    ausgang: "Teilzeit 60 %, laufender Monat",
+    soll: "Soll bis Stichtag = Σ Wochenplan bis heute (nachgerechnet); Soll ganzer Monat = Σ Wochenplan aller Tage des Monats; Tage nach heute: Differenz leer (null), Tage bis heute mit Differenz; Summe der Tagesdifferenzen = Monatsdifferenz",
+    async run(ctx, f) {
+      const s = await ctx.sitzung("teilzeit");
+      const st = await s.state();
+      const bewilligt = st.absences.filter((a) => a.status === "Bewilligt");
+      const abw = (tag, plan) => { const a = bewilligt.find((x) => x.von <= tag && x.bis >= tag); return a ? tageswert(plan, 0, a.kind).soll : null; };
+      const letzter = st.days.at(-1).day;
+      f.pruefe("Soll bis Stichtag (heute)", monatssoll(st.plans, st.month, st.today, st.person.start, abw), st.summary.target);
+      f.pruefe("Soll ganzer Monat (Monatsvorschau)", monatssoll(st.plans, st.month, letzter, st.person.start, abw), st.summary.planned);
+      const zukunft = st.days.filter((d) => d.day > st.today), bisher = st.days.filter((d) => d.day <= st.today);
+      f.pruefe("Tage nach heute ohne Differenz", `${zukunft.length} Tage mit Differenz null`, `${zukunft.filter((d) => d.delta === null).length} Tage mit Differenz null`);
+      f.pruefe("Tage bis heute mit Differenz", bisher.length, bisher.filter((d) => d.delta !== null).length);
+      f.pruefe("Σ Tagesdifferenzen = Monatsdifferenz", st.summary.delta, bisher.reduce((a, d) => a + d.delta, 0));
+    },
+  },
+  {
+    ...basis, id: "AB-11", anforderung: "F11, F12, F13, F19, F20, F21", nurLokal: true,
+    titel: "Abnahmebeispiele F11 und F21 durchgehend: 7 h 30 Arbeit + 30 min Ferien-Gutschrift × CHF 30.00 = 240.00, Auszahlung 225.00; Ferien/Gleitzeitabbau bei 8 h Plan",
+    rolle: "Administration (Konto), Mitarbeit (neues Konto), HR",
+    ausgang: "lokal neues Konto «M450-AUTO Abnahme», Eintritt 1. Tag des Vormonats, Wochenplan Mo 30 min, Di–Fr 480 min; Vormonat: Di 08:00–15:30 gebucht, Mo Ferien bewilligt; laufender Monat: erster Mi Ferien, erster Do Gleitzeitabbau",
+    soll: "Vormonat: Arbeit 450, Gutschrift 30; Lohnblatt Stundenlohn 30.00, Zulage 20.00, Abzüge 35.00 → Minuten 480, Grundlohn 240.00, Brutto 260.00, Netto 225.00; definitiv erst nach Monatsabschluss; danach geschützt (400); Wiederöffnen Lohnblatt und Monat 204. Laufender Monat: Ferien-Tag [Soll 480, Gutschrift 480, Differenz 0], Gleitzeitabbau-Tag [480, 0, −480]",
+    async run(ctx, f) {
+      const admin = await ctx.sitzung("administration"), hr = await ctx.sitzung("hr");
+      const VM = vormonat(ctx.monat), login = `m450-auto-abn-${Date.now() % 100000}`, pw = "M450-AUTO-Abnahme-1";
+      f.status_("Administration legt Konto an", 204, await admin.req("POST", "/api/people", { name: "M450-AUTO Abnahme", login, password: pw, role: "Mitarbeit", start: `${VM}-01`, opening: 0, minutes: [30, 480, 480, 480, 480, 0, 0] }));
+      const id = (await admin.state()).people.find((p) => p.login === login).id;
+      const p = new Sitzung(login, "abnahme"); await p.anmelden(pw);
+      const vmTage = (await p.state(undefined, VM)).days;
+      const mo = vmTage.find((d) => wochentag(d.day) === 0).day, di = vmTage.find((d) => wochentag(d.day) === 1).day;
+      const note = `${M} AB-11`;
+      f.status_(`Buchung ${di} 08:00–15:30`, 204, await p.req("POST", "/api/entries", { day: di, from: "08:00", to: "15:30", pause: 0, projectId: ctx.projekte[0].id, note }));
+      f.status_(`Ferien ${mo} beantragt`, 204, await p.req("POST", "/api/absences", { von: mo, bis: mo, kind: "Ferien", note }));
+      const antrag = (await p.state()).absences.find((a) => a.von === mo);
+      f.status_("HR bewilligt", 204, await hr.req("PUT", `/api/absences/${antrag.id}`, { status: "Bewilligt" }));
+      const sum = (await p.state(undefined, VM)).summary;
+      f.pruefe("Vormonat Arbeit / Gutschrift", [450, 30], [sum.actual, sum.credit]);
+      const eingabe = { arbeitgeber: "M450-AUTO Testfirma", modell: "Stundenlohn", ansatz: 30, korrektur: 0, zulagen: 20, sozialbeitraege: 35, pensionskasse: 0, versicherung: 0, steuer: 0, weitere: 0, bemerkung: note, definitiv: false };
+      f.status_("Lohnblatt-Entwurf speichern", 204, await hr.req("PUT", `/api/hr/slip/${id}?month=${VM}`, eingabe));
+      const o = lohn({ ansatz: 30, zulagen: 20, abzuege: 35 }, 450 + 30);
+      const b = (await hr.get(`/api/hr/slip/${id}?month=${VM}`)).body.slip.betrag;
+      f.pruefe("Abnahmebeispiel F21 [Minuten, Grundlohn, Brutto, Netto]", [480, 240, 260, 225], [b.minuten, b.basis, b.brutto, b.netto]);
+      f.pruefe("Orakel = Abnahmebeispiel", [480, 240, 260, 225], [o.minuten, o.basis, o.brutto, o.netto]);
+      f.status_("Definitiv ohne Monatsabschluss", 400, await hr.req("PUT", `/api/hr/slip/${id}?month=${VM}`, { ...eingabe, definitiv: true }));
+      f.status_(`Monat ${VM} abschliessen`, 204, await hr.req("POST", `/api/people/${id}/close`, { month: VM, closed: true }));
+      f.status_("Definitiv speichern", 204, await hr.req("PUT", `/api/hr/slip/${id}?month=${VM}`, { ...eingabe, definitiv: true }));
+      f.pruefe("Stand definitiv, Beträge unverändert", [true, 225], (({ slip }) => [slip.eingabe.definitiv, slip.betrag.netto])((await hr.get(`/api/hr/slip/${id}?month=${VM}`)).body));
+      f.status_("Definitives Lohnblatt erneut speichern (geschützt)", 400, await hr.req("PUT", `/api/hr/slip/${id}?month=${VM}`, { ...eingabe, zulagen: 999 }));
+      f.status_("Lohnblatt wieder öffnen", 204, await hr.req("POST", `/api/hr/slip/${id}/reopen?month=${VM}`));
+      f.status_(`Monat ${VM} wieder öffnen`, 204, await hr.req("POST", `/api/people/${id}/close`, { month: VM, closed: false }));
+      // F11-Abnahmebeispiel im laufenden Monat (8 h Plan, keine Arbeit)
+      const tage = (await p.state()).days.filter((d) => d.day < ctx.heute);
+      const mi = tage.find((d) => wochentag(d.day) === 2)?.day, don = tage.find((d) => wochentag(d.day) === 3)?.day;
+      if (mi && don) {
+        for (const [tag, art] of [[mi, "Ferien"], [don, "Gleitzeitabbau"]]) {
+          await p.req("POST", "/api/absences", { von: tag, bis: tag, kind: art, note });
+          const a = (await p.state()).absences.find((x) => x.von === tag && x.status === "Beantragt");
+          f.status_(`HR bewilligt ${art} ${tag}`, 204, await hr.req("PUT", `/api/absences/${a.id}`, { status: "Bewilligt" }));
+        }
+        const st = await p.state();
+        for (const [tag, art] of [[mi, "Ferien"], [don, "Gleitzeitabbau"]]) {
+          const z = st.days.find((d) => d.day === tag), w = tageswert(480, 0, art);
+          f.pruefe(`F11 ${art} ${tag} bei 8 h Plan [Soll, Gutschrift, Differenz]`, [w.soll, w.gutschrift, w.differenz], [z.soll, z.gutschrift, z.delta]);
+        }
+      } else f.notiz("Im laufenden Monat liegt noch kein Mittwoch/Donnerstag vor heute: F11-Teil nicht ausgeführt");
+      for (const a of (await p.state()).absences.filter((x) => x.status === "Bewilligt")) await hr.req("PUT", `/api/absences/${a.id}`, { status: "Widerrufen" });
+      for (const e of (await p.state(undefined, VM)).entries) await p.req("DELETE", `/api/entries/${e.id}`);
+      f.notiz(`Konto ${login} (id ${id}) bleibt in der lokalen Kopie bestehen; Montag ${mo}, Dienstag ${di}`);
+    },
+  },
+  {
+    ...basis, id: "AB-12", anforderung: "F07, F08", nurLokal: true,
+    titel: "Wochenplan datieren: neuer Plan gilt ab seinem Datum, Soll nachgerechnet; Änderung im abgeschlossenen Monat und vor Eintritt abgewiesen",
+    rolle: "Administration, HR",
+    ausgang: "lokal neues Konto «M450-AUTO Plan», Eintritt 1. Tag des Vormonats, Wochenplan Mo–Fr 480",
+    soll: "Plan ab dem 10. des laufenden Monats Mo–Fr 240 → HTTP 204; Tage vor dem 10. Soll 480, ab dem 10. Soll 240; Monatssoll = Σ nachgerechnet aus beiden Plänen; Plan vor Eintritt → 400; nach Abschluss des Vormonats Plan ab Vormonat-15 → 400 «abgeschlossenen Monat»",
+    async run(ctx, f) {
+      const admin = await ctx.sitzung("administration"), hr = await ctx.sitzung("hr");
+      const VM = vormonat(ctx.monat), login = `m450-auto-plan-${Date.now() % 100000}`;
+      f.status_("Konto anlegen", 204, await admin.req("POST", "/api/people", { name: "M450-AUTO Plan", login, password: "M450-AUTO-Plan-12", role: "Mitarbeit", start: `${VM}-01`, opening: 0, minutes: [480, 480, 480, 480, 480, 0, 0] }));
+      const id = (await admin.state()).people.find((p) => p.login === login).id;
+      const ab = `${ctx.monat}-10`;
+      f.status_(`Neuer Plan ab ${ab} (Mo–Fr 240)`, 204, await admin.req("POST", `/api/people/${id}/plan`, { since: ab, minutes: [240, 240, 240, 240, 240, 0, 0] }));
+      const st = await hr.state(id);
+      f.pruefe("Monatssoll bis heute (nachgerechnet aus beiden Plänen)", monatssoll(st.plans, st.month, st.today, st.person.start), st.summary.target);
+      const vor = st.days.filter((d) => d.day < ab && wochentag(d.day) < 5).map((d) => d.soll), nach = st.days.filter((d) => d.day >= ab && wochentag(d.day) < 5).map((d) => d.soll);
+      f.pruefe("Arbeitstage vor dem Plandatum: Soll", "alle 480", [...new Set(vor)].join(","), () => vor.every((x) => x === 480));
+      f.pruefe("Arbeitstage ab dem Plandatum: Soll", "alle 240", [...new Set(nach)].join(","), () => nach.every((x) => x === 240));
+      f.status_("Plan vor Eintritt", 400, await admin.req("POST", `/api/people/${id}/plan`, { since: plusTage(`${VM}-01`, -1), minutes: [480, 480, 480, 480, 480, 0, 0] }));
+      f.status_(`Vormonat ${VM} abschliessen`, 204, await hr.req("POST", `/api/people/${id}/close`, { month: VM, closed: true }));
+      const r = await admin.req("POST", `/api/people/${id}/plan`, { since: `${VM}-15`, minutes: [0, 0, 0, 0, 0, 0, 0] });
+      f.status_("Plan mit Wirkung auf abgeschlossenen Monat", 400, r);
+      f.pruefe("Meldung", "…abgeschlossenen Monat…", r.meldung, () => /abgeschlossen/.test(r.meldung ?? ""));
+      f.pruefe("Pläne danach unverändert", 2, (await hr.state(id)).plans.length);
+      await hr.req("POST", `/api/people/${id}/close`, { month: VM, closed: false });
+      f.notiz(`Konto ${login} (id ${id}) bleibt in der lokalen Kopie bestehen`);
     },
   },
 ];

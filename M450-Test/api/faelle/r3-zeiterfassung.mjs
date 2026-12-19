@@ -1,7 +1,8 @@
 // R3 Zeiterfassung (Prio 1): Erfassen, Ändern, Löschen, Dauerhaftigkeit, Stempeluhr.
 import { Sitzung } from "../lib/http.mjs";
 import { M } from "../lib/kontext.mjs";
-import { uhr, zuerichJetzt, warte } from "../lib/werkzeug.mjs";
+import { uhr, zuerichJetzt, warte, plusTage } from "../lib/werkzeug.mjs";
+import { lokaleDb } from "../lib/konfig.mjs";
 
 const basis = { risiko: "R3 Zeiterfassung", prio: 1, methode: "API-Systemtest, Anwendungsfall, Äquivalenzklassen/Grenzwerte" };
 const finde = (st, note) => st.entries.filter((e) => e.note === note);
@@ -165,6 +166,90 @@ export default [
         () => e && e.day === uhrStand.day && e.fromMin === uhrStand.fromMin && e.toMin - e.fromMin >= 1);
       f.pruefe("Uhr gestoppt", null, st.timer);
       for (const x of neu) await s.req("DELETE", `/api/entries/${x.id}`);
+    },
+  },
+  {
+    ...basis, id: "ZE-08", anforderung: "F03, F04", langsam: true,
+    titel: "Manuelle Buchung, die sich mit der laufenden Stempeluhr überschneidet, wird abgewiesen; direkt anschliessend ist zulässig", rolle: "Mitarbeit",
+    ausgang: "keine laufende Uhr; Uhr läuft mindestens eine volle Minute (Startminute u laut Server)",
+    soll: "Buchung heute (u−10)–(u+1) → HTTP 400 «…überschneidet sich mit der laufenden Stempeluhr.»; Buchung heute (u−10)–u (endet beim Uhrstart) → HTTP 204; Uhr läuft danach unverändert weiter",
+    async run(ctx, f) {
+      const s = await ctx.sitzung("mitarbeit");
+      const note = `${M} ZE-08`;
+      await sichereMinute(20);
+      f.status_("Uhr starten", 204, await s.req("POST", "/api/timer/start", { projectId: ctx.projekte[0].id, note }));
+      const u = (await s.state()).timer;
+      if (!u || u.fromMin < 11) { f.notiz("Uhrstart vor 00:11 – Fall nicht sinnvoll ausführbar"); await s.req("DELETE", "/api/timer"); return; }
+      await warte(61_000);
+      const p = ctx.projekte[0].id;
+      const r1 = await s.req("POST", "/api/entries", { day: u.day, from: uhr(u.fromMin - 10), to: uhr(u.fromMin + 1), pause: 0, projectId: p, note });
+      f.status_(`Buchung ${uhr(u.fromMin - 10)}–${uhr(u.fromMin + 1)} überschneidet Uhr ab ${uhr(u.fromMin)}`, 400, r1);
+      f.pruefe("Meldung nennt die Stempeluhr", "…laufenden Stempeluhr…", r1.meldung, () => /Stempeluhr/.test(r1.meldung ?? ""));
+      const r2 = await s.req("POST", "/api/entries", { day: u.day, from: uhr(u.fromMin - 10), to: uhr(u.fromMin), pause: 0, projectId: p, note });
+      f.status_(`Buchung ${uhr(u.fromMin - 10)}–${uhr(u.fromMin)} endet beim Uhrstart`, 204, r2);
+      const st = await s.state();
+      f.pruefe("Uhr läuft unverändert weiter", `${u.day} ${uhr(u.fromMin)}`, st.timer ? `${st.timer.day} ${uhr(st.timer.fromMin)}` : "keine Uhr");
+      await s.req("DELETE", "/api/timer");
+      for (const e of finde(await s.state(), note)) await s.req("DELETE", `/api/entries/${e.id}`);
+    },
+  },
+  {
+    ...basis, id: "ZE-09", anforderung: "F05", nurLokal: true,
+    titel: "Stempeluhr über Mitternacht: Stopp mit Pause abgewiesen, Stopp ohne Pause teilt an der Tagesgrenze", rolle: "Mitarbeit",
+    methode: "API-Systemtest; Ausgangszustand «Uhr seit gestern 22:00» als Testdatum in der lokalen Datenbank-Kopie hergestellt (statt die Systemuhr zu verstellen)",
+    ausgang: "lokale Kopie: Uhr der Mitarbeit mit Start gestern 22:00 (Tabelle timers), gestern 22:00–24:00 ohne Buchung",
+    soll: "Stopp mit 15 min Pause → HTTP 400 «Über Mitternacht ohne Pause stoppen …»; Stopp mit 0 min → HTTP 204; Buchung gestern 22:00–24:00 (120 min) und Buchung heute 00:00 bis aktuelle Minute; Uhr gestoppt",
+    async run(ctx, f) {
+      const s = await ctx.sitzung("mitarbeit");
+      const jetzt = zuerichJetzt();
+      if (jetzt.minute < 1) { f.notiz("Genau Mitternacht – Fall nicht sinnvoll ausführbar"); return; }
+      const st0 = await s.state();
+      const gestern = plusTage(st0.today, -1);
+      const { DatabaseSync } = await import("node:sqlite");
+      const db = new DatabaseSync(lokaleDb);
+      const note = `${M} ZE-09`;
+      try {
+        db.prepare("insert into timers(owner,day,fromMin,projectId,note) values(?,?,?,?,?)").run(st0.person.id, gestern, 1320, ctx.projekte[0].id, note);
+      } finally { db.close(); }
+      f.pruefe("Ausgangszustand: Uhr läuft seit gestern 22:00", `${gestern} 22:00`, (await s.state()).timer ? `${(await s.state()).timer.day} ${uhr((await s.state()).timer.fromMin)}` : "keine Uhr");
+      const r1 = await s.req("POST", "/api/timer/stop", { pause: 15 });
+      f.status_("Stopp mit 15 min Pause", 400, r1);
+      f.pruefe("Meldung", "…ohne Pause stoppen…", r1.meldung, () => /Mitternacht/.test(r1.meldung ?? ""));
+      const r2 = await s.req("POST", "/api/timer/stop", { pause: 0 });
+      f.status_("Stopp ohne Pause", 204, r2);
+      const g = (await s.state(undefined, gestern.slice(0, 7))).entries.filter((e) => e.note === note);
+      const h = (await s.state()).entries.filter((e) => e.note === note);
+      const alle = [...new Map([...g, ...h].map((e) => [e.id, e])).values()];
+      f.pruefe("Buchungen nach Stopp", [`${gestern} 22:00–24:00`, `${st0.today} 00:00–…`],
+        alle.map((e) => `${e.day} ${uhr(e.fromMin)}–${uhr(e.toMin)}`),
+        () => alle.length === 2 && alle.some((e) => e.day === gestern && e.fromMin === 1320 && e.toMin === 1440) && alle.some((e) => e.day === st0.today && e.fromMin === 0 && e.toMin >= 1));
+      f.pruefe("Uhr gestoppt", null, (await s.state()).timer);
+      for (const e of alle) await s.req("DELETE", `/api/entries/${e.id}`);
+    },
+  },
+  {
+    ...basis, id: "ZE-10", anforderung: "F17",
+    titel: "Änderungsprotokoll: neuester Vorgang zuerst mit Zeitpunkt, handelnder Person und Aktion, höchstens 50 Einträge, Einsicht nach Journalrecht", rolle: "Mitarbeit + HR",
+    ausgang: "freier Plantag; bestehendes Protokoll der Mitarbeit",
+    soll: "Nach Erfassen und Löschen einer Buchung: audit[0] = 'Arbeitszeit gelöscht · Tag, Buchung id', audit[1] = 'Arbeitszeit erfasst · Tag 07:00–07:30 …', Zeitpunkt yyyy-MM-dd HH:mm:ss ±hh:mm, Person = Name der Mitarbeit; Einträge absteigend; Anzahl = min(50, alle); HR sieht dasselbe Protokoll",
+    async run(ctx, f) {
+      const s = await ctx.sitzung("mitarbeit"), hr = await ctx.sitzung("hr");
+      const { tag, monat } = await ctx.freierTag("mitarbeit", { plan: true });
+      const note = `${M} ZE-10`;
+      f.status_("Buchung erfassen", 204, await s.req("POST", "/api/entries", { day: tag, from: "07:00", to: "07:30", pause: 0, projectId: ctx.projekte[0].id, note }));
+      const e = finde(await s.state(undefined, monat), note)[0];
+      f.status_("Buchung löschen", 204, await s.req("DELETE", `/api/entries/${e.id}`));
+      const st = await s.state();
+      const a = st.audit;
+      f.pruefe("Neuester Eintrag", `Arbeitszeit gelöscht · ${tag}, Buchung ${e.id}`, a[0]?.action);
+      f.pruefe("Zweitneuester Eintrag", `Arbeitszeit erfasst · ${tag} 07:00–07:30, 0 min Pause`, a[1]?.action);
+      f.pruefe("Handelnde Person", st.person.name, a[0]?.actor);
+      f.pruefe("Zeitpunkt mit Datum, Uhrzeit und Zeitzone", "yyyy-MM-dd HH:mm:ss ±hh:mm", a[0]?.at, () => /^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d [+-]\d\d:\d\d$/.test(a[0]?.at ?? ""));
+      f.pruefe("Absteigend sortiert", "jeder Zeitpunkt ≥ dem nächsten", a.every((x, i) => i === 0 || a[i - 1].at >= x.at) ? "absteigend" : "nicht absteigend", (s1, i1) => i1 === "absteigend");
+      f.pruefe("Anzahl Einträge (höchstens 50)", "≤ 50", a.length, () => a.length <= 50 && a.length >= 2);
+      const hrSicht = await hr.state(st.person.id);
+      f.pruefe("HR sieht dasselbe Protokoll (Recht auf das Personenjournal)", a.slice(0, 5), hrSicht.audit.slice(0, 5));
+      f.notiz(`Protokoll der Mitarbeit enthält ${a.length} Einträge (Grenze 50 laut F17)`);
     },
   },
 ];
