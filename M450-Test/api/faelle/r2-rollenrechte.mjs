@@ -158,6 +158,8 @@ export default [
     soll: "Alle vier Aufrufe je Rolle: HTTP 403; keine neuen Projekte/Konten, Leitungen unverändert",
     async run(ctx, f) {
       const pid = ctx.projekte[0].id, opfer = ctx.id("mitarbeit2");
+      const admin = await ctx.sitzung("administration");
+      const vorher = (await admin.state()).people.length; // lokal legen AB-11/AB-12/FE-23 vorher eigene Konten an
       for (const rolle of ["mitarbeit", "projektleitung", "entwicklungsleitung", "hr"]) {
         const s = await ctx.sitzung(rolle);
         f.status_(`${rolle}: Projekt anlegen`, 403, await s.req("POST", "/api/projects", { name: `${M} RR-09 ${rolle}` }));
@@ -165,10 +167,9 @@ export default [
         f.status_(`${rolle}: Projektleitung setzen`, 403, await s.req("PUT", `/api/projects/${pid}/lead`, { personId: ctx.id("projektleitung2") }));
         f.status_(`${rolle}: Wochenplan ändern`, 403, await s.req("POST", `/api/people/${opfer}/plan`, { since: ctx.heute, minutes: [0, 0, 0, 0, 0, 0, 0] }));
       }
-      const admin = await ctx.sitzung("administration");
       const st = await admin.state();
       f.pruefe("Projekte und Leitungen unverändert", ctx.projekte, st.projects);
-      f.pruefe("Anzahl Konten unverändert", ctx.personen.length, st.people.length);
+      f.pruefe("Anzahl Konten unverändert", vorher, st.people.length);
     },
   },
   {
@@ -200,6 +201,45 @@ export default [
       f.pruefe("Nach Zuweisung sichtbar", true, await sieht());
       f.status_("Ursprüngliche Leitung wiederherstellen", 204, await admin.req("PUT", `/api/projects/${p.id}/lead`, { personId: p.leadId ?? null }));
       f.pruefe("Nach Rücksetzung nicht mehr sichtbar", false, await sieht());
+    },
+  },
+  {
+    ...basis, id: "RR-12", anforderung: "Rollenbeschreibung HR/Administration, F14, F21", nurLokal: true,
+    methode: "Negativtest (Nachtest B-01, Erweiterung); Sollrecht aus Annahme A3",
+    titel: "HR darf das eigene definitive Lohnblatt nicht wieder öffnen (nur Administration)", rolle: "Administration (Vorbereitung), HR",
+    ausgang: "lokal: Administration schliesst alle offenen Monate der HR-Person bis zum Vormonat ab und speichert ein definitives Lohnblatt für den Vormonat",
+    soll: "Administration: Abschlüsse und definitives Lohnblatt HTTP 204; HR öffnet eigenes definitives Lohnblatt: HTTP 403, Lohnblatt bleibt definitiv; Administration öffnet es: HTTP 204",
+    async run(ctx, f) {
+      const hr = await ctx.sitzung("hr"), admin = await ctx.sitzung("administration"), id = ctx.id("hr");
+      const X = vormonat(ctx.monat), start = (await hr.state()).person.start.slice(0, 7);
+      const offen = [];
+      for (let m = X; m >= start; m = vormonat(m)) { if ((await admin.state(id, m)).closed) break; offen.unshift(m); }
+      for (const m of offen) f.status_(`Administration schliesst ${m} der HR-Person ab`, 204, await admin.req("POST", `/api/people/${id}/close`, { month: m, closed: true }));
+      const lohnblatt = { arbeitgeber: "M450-AUTO Testfirma", modell: "Monatslohn", ansatz: 5000, korrektur: 0, zulagen: 0, sozialbeitraege: 0, pensionskasse: 0, versicherung: 0, steuer: 0, weitere: 0, bemerkung: `${M} RR-12`, definitiv: true };
+      f.status_(`Administration speichert definitives Lohnblatt ${X}`, 204, await admin.req("PUT", `/api/hr/slip/${id}?month=${X}`, lohnblatt));
+      const r = await hr.req("POST", `/api/hr/slip/${id}/reopen?month=${X}`);
+      f.status_("HR öffnet eigenes definitives Lohnblatt", 403, r);
+      const danach = (await admin.get(`/api/hr/slip/${id}?month=${X}`)).body.slip;
+      f.pruefe("Lohnblatt bleibt definitiv", true, danach.eingabe.definitiv);
+      f.notiz(`Nach dem Versuch: definitiv=${danach.eingabe.definitiv}, bearbeitet von ${danach.erstelltVon}`);
+      if (danach.eingabe.definitiv) f.status_("Administration öffnet das Lohnblatt", 204, await admin.req("POST", `/api/hr/slip/${id}/reopen?month=${X}`));
+      for (const m of [...offen].reverse()) await admin.req("POST", `/api/people/${id}/close`, { month: m, closed: false });
+    },
+  },
+  {
+    ...basis, id: "RR-13", anforderung: "F10, Rollenbeschreibung Administration",
+    titel: "Administration entscheidet den eigenen Antrag (positiv: eigene HR-Vorgänge erlaubt)", rolle: "Administration",
+    ausgang: "eigener Ferienantrag der Administration im Folgejahr (wirkt nicht auf laufende Abrechnung)",
+    soll: "Administration bewilligt eigenen Antrag: HTTP 204, Status Bewilligt; Widerruf: HTTP 204, Status Widerrufen",
+    async run(ctx, f) {
+      const admin = await ctx.sitzung("administration");
+      const tag = antragsTag(ctx, 2), note = `${M} RR-13`;
+      f.status_("Administration stellt eigenen Antrag", 204, await admin.req("POST", "/api/absences", { von: tag, bis: tag, kind: "Ferien", note }));
+      const a = (await admin.state()).absences.find((x) => x.note === note && x.status === "Beantragt");
+      f.status_("Administration bewilligt eigenen Antrag", 204, await admin.req("PUT", `/api/absences/${a.id}`, { status: "Bewilligt" }));
+      f.pruefe("Status", "Bewilligt", (await admin.state()).absences.find((x) => x.id === a.id).status);
+      f.status_("Administration widerruft", 204, await admin.req("PUT", `/api/absences/${a.id}`, { status: "Widerrufen" }));
+      f.pruefe("Status nach Widerruf", "Widerrufen", (await admin.state()).absences.find((x) => x.id === a.id).status);
     },
   },
 ];

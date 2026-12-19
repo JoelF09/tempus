@@ -1,0 +1,51 @@
+{
+  "kopf": {
+    "laufId": "20261219_185517_g01",
+    "angaben": {
+      "Testobjekt": "Tempus 1.1.0 (Quellstand bc47d2c)",
+      "Ziel": "https://g01.ina3b.gbssg.ch (Login-Schema server)",
+      "Beginn / Ende": "2026-12-19T18:55:18.002Z / 2026-12-19T18:55:23.499Z",
+      "Testrechner": "DESKTOP-4N8V83S · win32 · Node v22.14.0",
+      "Ausgelieferte Oberfläche = Repository (SHA-256)": "index.html: ja; tempus.js: ja; tempus.css: ja",
+      "Serverdatum (heute)": "2026-12-19",
+      "Aufruf": "node run.mjs --nur AN-08",
+      "Aufräumen nach dem Lauf": "keine Restspuren gefunden"
+    }
+  },
+  "faelle": [
+    {
+      "id": "AN-08",
+      "status": "Abweichung",
+      "dauer": 78,
+      "schritte": [
+        {
+          "name": "Abweichung HTTP-Kopfzeile Date gegenüber Referenz",
+          "soll": "≤ 60 s",
+          "ist": "+222 s (Server 2026-12-19T18:59:05.000Z, Referenz 2026-12-19T18:55:23.041Z)",
+          "ok": false
+        },
+        {
+          "name": "Stempeluhr starten",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        },
+        {
+          "name": "Startzeit der Stempeluhr = Schweizer Ortszeit (± 1 min)",
+          "soll": "2026-12-19 19:55",
+          "ist": "2026-12-19 19:59 (+4 min)",
+          "ok": false
+        },
+        {
+          "name": "Stempeluhr verwerfen",
+          "soll": "HTTP 204",
+          "ist": "HTTP 204",
+          "ok": true
+        }
+      ],
+      "notizen": [
+        "Referenz: Uhr des Testrechners (Windows-Zeitdienst, NTP). Abweichung Date-Kopfzeile 222 s; Auflösung der Kopfzeile 1 s."
+      ]
+    }
+  ]
+}

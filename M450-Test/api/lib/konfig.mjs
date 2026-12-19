@@ -25,11 +25,13 @@ export const konfig = {
   schema,
   https: url.startsWith("https://"),
   zielname: schema === "server" ? new URL(url).hostname.split(".")[0] : "lokal",
+  // Basic Auth nur für den Server; lokal wird keine Kopfzeile gesendet, auch wenn .env für den Server ausgefüllt ist.
   basic:
-    process.env.TEMPUS_BASIC_USER && process.env.TEMPUS_BASIC_PASS
+    schema === "server" && process.env.TEMPUS_BASIC_USER && process.env.TEMPUS_BASIC_PASS
       ? "Basic " + Buffer.from(`${process.env.TEMPUS_BASIC_USER}:${process.env.TEMPUS_BASIC_PASS}`).toString("base64")
       : null,
-  appPasswort: process.env.TEMPUS_APP_PASS || testdaten.lokal.demopasswort,
+  // Lokal gilt das Demopasswort der Demodaten (README), auf dem Server TEMPUS_APP_PASS aus .env.
+  appPasswort: schema === "lokal" ? testdaten.lokal.demopasswort : process.env.TEMPUS_APP_PASS,
   konten: testdaten[schema].rollen,
   lastkonten: testdaten[schema].lastkonten,
   marker: testdaten.marker,
@@ -47,3 +49,6 @@ export function pruefeKonfig() {
     process.exit(2);
   }
 }
+
+/** Pfad der lokalen Datenbank-Kopie (nur für Fälle, die den Ausgangszustand lokal per Testdaten herstellen, z. B. ZE-09). */
+export const lokaleDb = process.env.TEMPUS_LOKAL_DB || path.join(TESTROOT, "lokal-daten", "tempus.sqlite3");

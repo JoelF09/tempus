@@ -1,6 +1,8 @@
 // R4 Fehleingaben (Prio 2): ungültige Eingaben, verständliche Meldung, gespeicherte Daten vorher = nachher.
 import { M, morgen } from "../lib/kontext.mjs";
-import { plusTage } from "../lib/werkzeug.mjs";
+import { plusTage, uhr, zuerichJetzt } from "../lib/werkzeug.mjs";
+import { konfig } from "../lib/konfig.mjs";
+const konfigLogin = () => konfig.konten.teilzeit;
 
 const basis = { risiko: "R4 Fehleingaben", prio: 2, rolle: "Mitarbeit", methode: "Grenzwertanalyse / Äquivalenzklassen (ungültig), Vorher-Nachher-Vergleich der gespeicherten Daten" };
 const technisch = /exception|stack|sqlite|system\.|null reference|traceback|\bat\s+\w+\.\w+\(/i;
@@ -97,6 +99,108 @@ export default [
         f.pruefe(`${name}: Meldung`, "Meldung zum Geldbetrag", r.meldung || "(keine Meldung)", () => /Geldbetrag|Dezimal/.test(r.meldung ?? ""));
       }
       f.pruefe("Lohnblatt unverändert", vorher, await lesen());
+    },
+  },
+  {
+    ...basis, id: "FE-17", anforderung: "F09",
+    titel: "Abwesenheitsantrag, der einen offenen Antrag überschneidet", ausgang: "offener Ferienantrag der Mitarbeit im Folgejahr (2 Tage)",
+    soll: "Zweiter, überlappender Antrag: HTTP 400 «…überschneidet sich mit einer bestehenden Abwesenheit.»; Anträge und Buchungen vorher = nachher; eigener offener Antrag lässt sich zurückziehen (204, Status Zurückgezogen)",
+    async run(ctx, f) {
+      const s = await ctx.sitzung("mitarbeit"), note = `${M} FE-17`;
+      f.status_("Erster Antrag", 204, await s.req("POST", "/api/absences", { von: fernerTag(ctx, 10), bis: fernerTag(ctx, 11), kind: "Ferien", note }));
+      const vorher = await ctx.schnappschuss("mitarbeit");
+      const r = await s.req("POST", "/api/absences", { von: fernerTag(ctx, 11), bis: fernerTag(ctx, 12), kind: "Krankheit", note });
+      f.status_("Überlappender Antrag", 400, r);
+      f.pruefe("Meldung nennt Überschneidung", "…überschneidet…", r.meldung, () => /überschneidet/.test(r.meldung ?? ""));
+      f.pruefe("Gespeicherte Daten unverändert", "identisch", JSON.stringify(vorher) === JSON.stringify(await ctx.schnappschuss("mitarbeit")) ? "identisch" : "abweichend");
+      const a = (await s.state()).absences.find((x) => x.note === note && x.status === "Beantragt");
+      f.status_("Eigenen offenen Antrag zurückziehen", 204, await s.req("PUT", `/api/absences/${a.id}`, { status: "Zurückgezogen" }));
+      f.pruefe("Status", "Zurückgezogen", (await s.state()).absences.find((x) => x.id === a.id).status);
+    },
+  },
+  fe("FE-18", "Buchung am Tag vor dem Eintritt", "F02", /Zeitraum|Eintritt/,
+    async (ctx, s) => { const start = (await s.state()).person.start; return s.req("POST", "/api/entries", buchung(ctx, plusTage(start, -1))); }),
+  fe("FE-19", "Buchung heute mit Ende 10 Minuten nach der aktuellen Uhrzeit", "F02", /Zukunft/,
+    (ctx, s) => { const j = zuerichJetzt(); const bis = Math.min(j.minute + 10, 1439); return s.req("POST", "/api/entries", buchung(ctx, ctx.heute, { from: uhr(Math.max(0, bis - 30)), to: uhr(bis) })); }),
+  fe("FE-20", "Abwesenheitsantrag vor dem Eintritt", "F09", /ungültig|Eintritt/,
+    async (ctx, s) => { const start = (await s.state()).person.start; return s.req("POST", "/api/absences", { von: plusTage(start, -1), bis: start, kind: "Ferien", note: `${M} FE-20` }); }),
+  {
+    ...basis, id: "FE-21", anforderung: "F10", rolle: "Mitarbeit + HR",
+    titel: "HR bewilligt Ferien an einem Tag mit bestehender Arbeitsbuchung", ausgang: "Buchung 08:00–10:00 an freiem Plantag, Ferienantrag für denselben Tag",
+    soll: "Bewilligung HTTP 400 «Im Zeitraum bestehen Arbeitsbuchungen …»; Antrag bleibt Beantragt; Buchung und Monatssummen unverändert",
+    async run(ctx, f) {
+      const s = await ctx.sitzung("mitarbeit"), hr = await ctx.sitzung("hr");
+      const { tag, monat } = await ctx.freierTag("mitarbeit", { plan: true });
+      const note = `${M} FE-21`;
+      await s.req("POST", "/api/entries", { day: tag, from: "08:00", to: "10:00", pause: 0, projectId: ctx.projekte[0].id, note });
+      f.status_("Antrag für Tag mit Buchung", 204, await s.req("POST", "/api/absences", { von: tag, bis: tag, kind: "Ferien", note }));
+      const a = (await s.state()).absences.find((x) => x.note === note && x.status === "Beantragt");
+      const vorher = await ctx.schnappschuss("mitarbeit", monat);
+      const r = await hr.req("PUT", `/api/absences/${a.id}`, { status: "Bewilligt" });
+      f.status_("HR bewilligt", 400, r);
+      f.pruefe("Meldung nennt die Arbeitsbuchungen", "…Arbeitsbuchungen…", r.meldung, () => /Arbeitsbuchungen/.test(r.meldung ?? ""));
+      f.pruefe("Gespeicherte Daten unverändert (Antrag weiter Beantragt)", "identisch", JSON.stringify(vorher) === JSON.stringify(await ctx.schnappschuss("mitarbeit", monat)) ? "identisch" : "abweichend");
+      await s.req("PUT", `/api/absences/${a.id}`, { status: "Zurückgezogen" });
+      for (const e of (await s.state(undefined, monat)).entries.filter((x) => x.note === note)) await s.req("DELETE", `/api/entries/${e.id}`);
+    },
+  },
+  {
+    ...basis, id: "FE-22", anforderung: "F20", rolle: "HR",
+    titel: "Lohnblatt: Abzüge grösser als Brutto, Betrag über 1 Million CHF, unbekanntes Lohnmodell",
+    ausgang: "bestehendes oder fehlendes Lohnblatt der Teilzeit-Person im laufenden Monat",
+    soll: "Je HTTP 400 mit verständlicher Meldung (Abzüge übersteigen / Geldbetrag / Lohnmodell); gespeichertes Lohnblatt vorher = nachher",
+    async run(ctx, f) {
+      const hr = await ctx.sitzung("hr"), pid = ctx.id("teilzeit");
+      const lesen = async () => (await hr.get(`/api/hr/slip/${pid}?month=${ctx.monat}`)).body?.slip ?? null;
+      const vorher = await lesen();
+      const b = { arbeitgeber: "M450-AUTO Testfirma", modell: "Monatslohn", ansatz: 100, korrektur: 0, zulagen: 0, sozialbeitraege: 0, pensionskasse: 0, versicherung: 0, steuer: 0, weitere: 0, bemerkung: `${M} FE-22`, definitiv: false };
+      for (const [name, x, muster] of [["Abzüge 100.01 bei Brutto 100.00", { sozialbeitraege: 100.01 }, /übersteigen/], ["Zulage 1 000 000.01", { zulagen: 1000000.01 }, /Geldbetrag/], ["Lohnmodell «Akkord»", { modell: "Akkord" }, /Lohnmodell/]]) {
+        const r = await hr.req("PUT", `/api/hr/slip/${pid}?month=${ctx.monat}`, { ...b, ...x });
+        f.status_(name, 400, r);
+        f.pruefe(`${name}: Meldung`, String(muster), r.meldung || "(keine Meldung)", () => muster.test(r.meldung ?? ""));
+      }
+      f.pruefe("Lohnblatt unverändert", vorher, await lesen());
+    },
+  },
+  {
+    ...basis, id: "FE-23", anforderung: "F07, F16, F22", nurLokal: true, rolle: "Administration",
+    titel: "Verwaltung: ungültige Konten, Wochenpläne und doppelte Projektnamen; gültige Grenzwerte",
+    ausgang: "lokal; Projekte und Konten laut Administration",
+    soll: "Login mit Umlaut / Leerzeichen / bereits vergeben, Anfangssaldo ±600 001, Passwort 9 Zeichen, unbekannte Rolle, Wochenplan 2 401 min / Tag 1 441 min / 6 Werte, Projektname doppelt (Gross-/Kleinschreibung) → je HTTP 400 mit Meldung; Konten und Projekte danach unverändert. Gültige Grenzwerte (Login a–z0–9._-, Anfangssaldo +600 000, Wochenplan genau 2 400) → HTTP 204",
+    async run(ctx, f) {
+      const admin = await ctx.sitzung("administration");
+      const vorher = await admin.state();
+      const t = Date.now() % 100000;
+      const k = (x) => ({ name: "M450-AUTO Konto", login: `m450-auto-k${t}`, password: "M450-AUTO-Konto-1", role: "Mitarbeit", start: ctx.heute, opening: 0, minutes: [480, 480, 480, 480, 480, 0, 0], ...x });
+      const faelle = [
+        ["Login mit Umlaut «jürg.m»", k({ login: "jürg.m" + t }), /Login/],
+        ["Login mit Leerzeichen", k({ login: "m450 auto" }), /Login/],
+        ["Login bereits vergeben (Teilzeit-Konto)", k({ login: konfigLogin(ctx) }), /vergeben/],
+        ["Anfangssaldo +600 001", k({ opening: 600001 }), /Anfangssaldo/],
+        ["Anfangssaldo −600 001", k({ opening: -600001 }), /Anfangssaldo/],
+        ["Passwort mit 9 Zeichen", k({ password: "123456789" }), /Passwort/],
+        ["Rolle «Chef»", k({ role: "Chef" }), /Rolle/],
+        ["Wochenplan 2 401 min", k({ minutes: [481, 480, 480, 480, 480, 0, 0] }), /40 Stunden|Tageswerte/],
+        ["Tageswert 1 441 min", k({ minutes: [1441, 0, 0, 0, 0, 0, 0] }), /Tageswerte/],
+        ["Wochenplan mit 6 Werten", k({ minutes: [480, 480, 480, 480, 480, 0] }), /Sieben|Tageswerte/],
+      ];
+      for (const [name, body, muster] of faelle) {
+        const r = await admin.req("POST", "/api/people", body);
+        f.status_(name, 400, r);
+        f.pruefe(`${name}: Meldung`, String(muster), r.meldung || "(keine Meldung)", () => muster.test(r.meldung ?? ""));
+      }
+      const name0 = ctx.projekte[0].name;
+      const rp = await admin.req("POST", "/api/projects", { name: name0.toUpperCase() });
+      f.status_(`Projekt «${name0.toUpperCase()}» (Name schon vorhanden)`, 400, rp);
+      f.pruefe("Projekt: Meldung", "…bereits vorhanden…", rp.meldung, () => /vorhanden/.test(rp.meldung ?? ""));
+      const mitte = await admin.state();
+      f.pruefe("Konten unverändert", vorher.people.length, mitte.people.length);
+      f.pruefe("Projekte unverändert", vorher.projects, mitte.projects);
+      f.status_("Gültig: Login mit Punkt, Bindestrich, Unterstrich, Anfangssaldo +600 000, Wochenplan genau 2 400 min", 204,
+        await admin.req("POST", "/api/people", k({ login: `m450-auto_k.${t}-1`, opening: 600000, minutes: [480, 480, 480, 480, 480, 0, 0] })));
+      const neu = (await admin.state()).people.find((p) => p.login === `m450-auto_k.${t}-1`);
+      f.pruefe("Neues Konto mit Anfangssaldo 600 000", 600000, neu?.opening);
+      f.notiz(`Gültiges Testkonto m450-auto_k.${t}-1 bleibt in der lokalen Kopie bestehen`);
     },
   },
 ];

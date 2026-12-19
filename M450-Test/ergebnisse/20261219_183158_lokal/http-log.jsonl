@@ -1,0 +1,239 @@
+{"t":"2026-12-19T18:31:59.020Z","methode":"GET","pfad":"/index.html","status":200,"ms":93}
+{"t":"2026-12-19T18:31:59.035Z","methode":"GET","pfad":"/tempus.js","status":200,"ms":12}
+{"t":"2026-12-19T18:31:59.042Z","methode":"GET","pfad":"/tempus.css","status":200,"ms":6}
+{"t":"2026-12-19T18:31:59.143Z","methode":"POST","pfad":"/api/login","status":204,"ms":99}
+{"t":"2026-12-19T18:31:59.229Z","methode":"POST","pfad":"/api/login","status":204,"ms":86}
+{"t":"2026-12-19T18:31:59.317Z","methode":"POST","pfad":"/api/login","status":204,"ms":87}
+{"t":"2026-12-19T18:31:59.389Z","methode":"POST","pfad":"/api/login","status":204,"ms":72}
+{"t":"2026-12-19T18:31:59.464Z","methode":"POST","pfad":"/api/login","status":204,"ms":75}
+{"t":"2026-12-19T18:31:59.537Z","methode":"POST","pfad":"/api/login","status":204,"ms":73}
+{"t":"2026-12-19T18:31:59.612Z","methode":"POST","pfad":"/api/login","status":204,"ms":74}
+{"t":"2026-12-19T18:31:59.686Z","methode":"POST","pfad":"/api/login","status":204,"ms":74}
+{"t":"2026-12-19T18:31:59.695Z","methode":"GET","pfad":"/api/state?","status":200,"ms":8}
+{"t":"2026-12-19T18:31:59.702Z","methode":"GET","pfad":"/api/state?","status":200,"ms":6}
+{"t":"2026-12-19T18:31:59.709Z","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":6}
+{"t":"2026-12-19T18:31:59.715Z","methode":"GET","pfad":"/api/state?month=2026-11","status":200,"ms":6}
+{"t":"2026-12-19T18:31:59.722Z","methode":"GET","pfad":"/api/state?","status":200,"ms":6}
+{"t":"2026-12-19T18:31:59.729Z","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":7}
+{"t":"2026-12-19T18:31:59.737Z","methode":"GET","pfad":"/api/state?month=2026-11","status":200,"ms":7}
+{"t":"2026-12-19T18:31:59.742Z","methode":"GET","pfad":"/api/state?","status":200,"ms":5}
+{"t":"2026-12-19T18:31:59.746Z","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":4}
+{"t":"2026-12-19T18:31:59.751Z","methode":"GET","pfad":"/api/state?month=2026-11","status":200,"ms":4}
+{"t":"2026-12-19T18:31:59.756Z","methode":"GET","pfad":"/api/state?","status":200,"ms":5}
+{"t":"2026-12-19T18:31:59.760Z","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":4}
+{"t":"2026-12-19T18:31:59.765Z","methode":"GET","pfad":"/api/state?month=2026-11","status":200,"ms":4}
+{"t":"2026-12-19T18:31:59.769Z","methode":"GET","pfad":"/api/state?","status":200,"ms":4}
+{"t":"2026-12-19T18:31:59.774Z","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":4}
+{"t":"2026-12-19T18:31:59.779Z","methode":"GET","pfad":"/api/state?month=2026-11","status":200,"ms":4}
+{"t":"2026-12-19T18:31:59.783Z","methode":"GET","pfad":"/api/state?","status":200,"ms":4}
+{"t":"2026-12-19T18:31:59.787Z","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":4}
+{"t":"2026-12-19T18:31:59.791Z","methode":"GET","pfad":"/api/state?month=2026-11","status":200,"ms":4}
+{"t":"2026-12-19T18:31:59.795Z","methode":"GET","pfad":"/api/state?","status":200,"ms":4}
+{"t":"2026-12-19T18:31:59.800Z","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":5}
+{"t":"2026-12-19T18:31:59.805Z","methode":"GET","pfad":"/api/state?month=2026-11","status":200,"ms":5}
+{"t":"2026-12-19T18:31:59.810Z","methode":"GET","pfad":"/api/state?","status":200,"ms":5}
+{"t":"2026-12-19T18:31:59.816Z","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":6}
+{"t":"2026-12-19T18:31:59.821Z","methode":"GET","pfad":"/api/state?month=2026-11","status":200,"ms":4}
+{"t":"2026-12-19T18:31:59.826Z","methode":"GET","pfad":"/api/state?","status":200,"ms":5}
+{"t":"2026-12-19T18:32:01.868Z","fall":"ZE-08","methode":"POST","pfad":"/api/timer/start","status":204,"ms":35}
+{"t":"2026-12-19T18:32:01.875Z","fall":"ZE-08","methode":"GET","pfad":"/api/state?","status":200,"ms":7}
+{"t":"2026-12-19T18:33:02.908Z","fall":"ZE-08","methode":"POST","pfad":"/api/entries","status":400,"ms":13,"meldung":"Dieser Zeitraum überschneidet sich mit der laufenden Stempeluhr."}
+{"t":"2026-12-19T18:33:02.919Z","fall":"ZE-08","methode":"POST","pfad":"/api/entries","status":204,"ms":10}
+{"t":"2026-12-19T18:33:02.925Z","fall":"ZE-08","methode":"GET","pfad":"/api/state?","status":200,"ms":5}
+{"t":"2026-12-19T18:33:02.929Z","fall":"ZE-08","methode":"DELETE","pfad":"/api/timer","status":204,"ms":4}
+{"t":"2026-12-19T18:33:02.934Z","fall":"ZE-08","methode":"GET","pfad":"/api/state?","status":200,"ms":5}
+{"t":"2026-12-19T18:33:02.940Z","fall":"ZE-08","methode":"DELETE","pfad":"/api/entries/1897","status":204,"ms":6}
+{"t":"2026-12-19T18:33:02.996Z","fall":"ZE-09","methode":"GET","pfad":"/api/state?","status":200,"ms":4}
+{"t":"2026-12-19T18:33:03.025Z","fall":"ZE-09","methode":"GET","pfad":"/api/state?","status":200,"ms":7}
+{"t":"2026-12-19T18:33:03.030Z","fall":"ZE-09","methode":"GET","pfad":"/api/state?","status":200,"ms":4}
+{"t":"2026-12-19T18:33:03.041Z","fall":"ZE-09","methode":"GET","pfad":"/api/state?","status":200,"ms":11}
+{"t":"2026-12-19T18:33:03.047Z","fall":"ZE-09","methode":"POST","pfad":"/api/timer/stop","status":400,"ms":5,"meldung":"Über Mitternacht ohne Pause stoppen und die Pause anschliessend am richtigen Tag nachtragen."}
+{"t":"2026-12-19T18:33:03.057Z","fall":"ZE-09","methode":"POST","pfad":"/api/timer/stop","status":204,"ms":10}
+{"t":"2026-12-19T18:33:03.062Z","fall":"ZE-09","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":4}
+{"t":"2026-12-19T18:33:03.067Z","fall":"ZE-09","methode":"GET","pfad":"/api/state?","status":200,"ms":5}
+{"t":"2026-12-19T18:33:03.072Z","fall":"ZE-09","methode":"GET","pfad":"/api/state?","status":200,"ms":4}
+{"t":"2026-12-19T18:33:03.075Z","fall":"ZE-09","methode":"DELETE","pfad":"/api/entries/1897","status":204,"ms":3}
+{"t":"2026-12-19T18:33:03.079Z","fall":"ZE-09","methode":"DELETE","pfad":"/api/entries/1898","status":204,"ms":4}
+{"t":"2026-12-19T18:33:03.084Z","fall":"ZE-10","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":4}
+{"t":"2026-12-19T18:33:03.089Z","fall":"ZE-10","methode":"POST","pfad":"/api/entries","status":204,"ms":5}
+{"t":"2026-12-19T18:33:03.093Z","fall":"ZE-10","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":4}
+{"t":"2026-12-19T18:33:03.098Z","fall":"ZE-10","methode":"DELETE","pfad":"/api/entries/1897","status":204,"ms":5}
+{"t":"2026-12-19T18:33:03.103Z","fall":"ZE-10","methode":"GET","pfad":"/api/state?","status":200,"ms":4}
+{"t":"2026-12-19T18:33:03.109Z","fall":"ZE-10","methode":"GET","pfad":"/api/state?person=1","status":200,"ms":5}
+{"t":"2026-12-19T18:33:03.114Z","fall":"AB-08","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":3}
+{"t":"2026-12-19T18:33:03.117Z","fall":"AB-08","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":3}
+{"t":"2026-12-19T18:33:03.150Z","fall":"AB-08","methode":"GET","pfad":"/api/hr/hours?month=2026-12","status":200,"ms":33}
+{"t":"2026-12-19T18:33:03.155Z","fall":"AB-08","methode":"POST","pfad":"/api/absences","status":204,"ms":4}
+{"t":"2026-12-19T18:33:03.159Z","fall":"AB-08","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":4}
+{"t":"2026-12-19T18:33:03.163Z","fall":"AB-08","methode":"PUT","pfad":"/api/absences/6","status":204,"ms":4}
+{"t":"2026-12-19T18:33:03.166Z","fall":"AB-08","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":3}
+{"t":"2026-12-19T18:33:03.202Z","fall":"AB-08","methode":"GET","pfad":"/api/hr/hours?month=2026-12","status":200,"ms":35}
+{"t":"2026-12-19T18:33:03.206Z","fall":"AB-08","methode":"POST","pfad":"/api/entries","status":400,"ms":4,"meldung":"Für diesen Tag ist eine ganztägige Abwesenheit bewilligt."}
+{"t":"2026-12-19T18:33:03.212Z","fall":"AB-08","methode":"PUT","pfad":"/api/absences/6","status":204,"ms":6}
+{"t":"2026-12-19T18:33:03.216Z","fall":"AB-08","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":4}
+{"t":"2026-12-19T18:33:03.220Z","fall":"AB-08","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":4}
+{"t":"2026-12-19T18:33:03.232Z","fall":"AB-09","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":10}
+{"t":"2026-12-19T18:33:03.235Z","fall":"AB-09","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":3}
+{"t":"2026-12-19T18:33:03.278Z","fall":"AB-09","methode":"GET","pfad":"/api/hr/hours?month=2026-12","status":200,"ms":42}
+{"t":"2026-12-19T18:33:03.284Z","fall":"AB-09","methode":"POST","pfad":"/api/absences","status":204,"ms":6}
+{"t":"2026-12-19T18:33:03.287Z","fall":"AB-09","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":3}
+{"t":"2026-12-19T18:33:03.291Z","fall":"AB-09","methode":"PUT","pfad":"/api/absences/7","status":204,"ms":4}
+{"t":"2026-12-19T18:33:03.294Z","fall":"AB-09","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":3}
+{"t":"2026-12-19T18:33:03.327Z","fall":"AB-09","methode":"GET","pfad":"/api/hr/hours?month=2026-12","status":200,"ms":32}
+{"t":"2026-12-19T18:33:03.330Z","fall":"AB-09","methode":"POST","pfad":"/api/entries","status":400,"ms":3,"meldung":"Für diesen Tag ist eine ganztägige Abwesenheit bewilligt."}
+{"t":"2026-12-19T18:33:03.334Z","fall":"AB-09","methode":"PUT","pfad":"/api/absences/7","status":204,"ms":4}
+{"t":"2026-12-19T18:33:03.338Z","fall":"AB-09","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":4}
+{"t":"2026-12-19T18:33:03.341Z","fall":"AB-09","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":3}
+{"t":"2026-12-19T18:33:03.345Z","fall":"AB-10","methode":"GET","pfad":"/api/state?","status":200,"ms":3}
+{"t":"2026-12-19T18:33:03.431Z","fall":"AB-11","methode":"POST","pfad":"/api/people","status":204,"ms":83}
+{"t":"2026-12-19T18:33:03.434Z","fall":"AB-11","methode":"GET","pfad":"/api/state?","status":200,"ms":3}
+{"t":"2026-12-19T18:33:03.508Z","methode":"POST","pfad":"/api/login","status":204,"ms":74}
+{"t":"2026-12-19T18:33:03.513Z","methode":"GET","pfad":"/api/state?month=2026-11","status":200,"ms":4}
+{"t":"2026-12-19T18:33:03.523Z","methode":"POST","pfad":"/api/entries","status":204,"ms":10}
+{"t":"2026-12-19T18:33:03.528Z","methode":"POST","pfad":"/api/absences","status":204,"ms":5}
+{"t":"2026-12-19T18:33:03.531Z","methode":"GET","pfad":"/api/state?","status":200,"ms":4}
+{"t":"2026-12-19T18:33:03.536Z","fall":"AB-11","methode":"PUT","pfad":"/api/absences/8","status":204,"ms":5}
+{"t":"2026-12-19T18:33:03.541Z","methode":"GET","pfad":"/api/state?month=2026-11","status":200,"ms":4}
+{"t":"2026-12-19T18:33:03.546Z","fall":"AB-11","methode":"PUT","pfad":"/api/hr/slip/51?month=2026-11","status":204,"ms":6}
+{"t":"2026-12-19T18:33:03.550Z","fall":"AB-11","methode":"GET","pfad":"/api/hr/slip/51?month=2026-11","status":200,"ms":3}
+{"t":"2026-12-19T18:33:03.554Z","fall":"AB-11","methode":"PUT","pfad":"/api/hr/slip/51?month=2026-11","status":400,"ms":4,"meldung":"Für ein definitives Lohnblatt muss der Zeitmonat abgeschlossen sein."}
+{"t":"2026-12-19T18:33:03.558Z","fall":"AB-11","methode":"POST","pfad":"/api/people/51/close","status":204,"ms":4}
+{"t":"2026-12-19T18:33:03.566Z","fall":"AB-11","methode":"PUT","pfad":"/api/hr/slip/51?month=2026-11","status":204,"ms":8}
+{"t":"2026-12-19T18:33:03.569Z","fall":"AB-11","methode":"GET","pfad":"/api/hr/slip/51?month=2026-11","status":200,"ms":3}
+{"t":"2026-12-19T18:33:03.573Z","fall":"AB-11","methode":"PUT","pfad":"/api/hr/slip/51?month=2026-11","status":400,"ms":4,"meldung":"Das definitive Lohnblatt zuerst wieder öffnen."}
+{"t":"2026-12-19T18:33:03.577Z","fall":"AB-11","methode":"POST","pfad":"/api/hr/slip/51/reopen?month=2026-11","status":204,"ms":4}
+{"t":"2026-12-19T18:33:03.581Z","fall":"AB-11","methode":"POST","pfad":"/api/people/51/close","status":204,"ms":5}
+{"t":"2026-12-19T18:33:03.584Z","methode":"GET","pfad":"/api/state?","status":200,"ms":3}
+{"t":"2026-12-19T18:33:03.589Z","methode":"POST","pfad":"/api/absences","status":204,"ms":5}
+{"t":"2026-12-19T18:33:03.592Z","methode":"GET","pfad":"/api/state?","status":200,"ms":3}
+{"t":"2026-12-19T18:33:03.597Z","fall":"AB-11","methode":"PUT","pfad":"/api/absences/9","status":204,"ms":4}
+{"t":"2026-12-19T18:33:03.601Z","methode":"POST","pfad":"/api/absences","status":204,"ms":4}
+{"t":"2026-12-19T18:33:03.609Z","methode":"GET","pfad":"/api/state?","status":200,"ms":8}
+{"t":"2026-12-19T18:33:03.614Z","fall":"AB-11","methode":"PUT","pfad":"/api/absences/10","status":204,"ms":5}
+{"t":"2026-12-19T18:33:03.618Z","methode":"GET","pfad":"/api/state?","status":200,"ms":3}
+{"t":"2026-12-19T18:33:03.621Z","methode":"GET","pfad":"/api/state?","status":200,"ms":3}
+{"t":"2026-12-19T18:33:03.625Z","fall":"AB-11","methode":"PUT","pfad":"/api/absences/10","status":204,"ms":4}
+{"t":"2026-12-19T18:33:03.631Z","fall":"AB-11","methode":"PUT","pfad":"/api/absences/9","status":204,"ms":5}
+{"t":"2026-12-19T18:33:03.635Z","fall":"AB-11","methode":"PUT","pfad":"/api/absences/8","status":204,"ms":4}
+{"t":"2026-12-19T18:33:03.639Z","methode":"GET","pfad":"/api/state?month=2026-11","status":200,"ms":3}
+{"t":"2026-12-19T18:33:03.643Z","methode":"DELETE","pfad":"/api/entries/1897","status":204,"ms":4}
+{"t":"2026-12-19T18:33:03.721Z","fall":"AB-12","methode":"POST","pfad":"/api/people","status":204,"ms":76}
+{"t":"2026-12-19T18:33:03.726Z","fall":"AB-12","methode":"GET","pfad":"/api/state?","status":200,"ms":5}
+{"t":"2026-12-19T18:33:03.735Z","fall":"AB-12","methode":"POST","pfad":"/api/people/52/plan","status":204,"ms":8}
+{"t":"2026-12-19T18:33:03.739Z","fall":"AB-12","methode":"GET","pfad":"/api/state?person=52","status":200,"ms":4}
+{"t":"2026-12-19T18:33:03.761Z","fall":"AB-12","methode":"POST","pfad":"/api/people/52/plan","status":400,"ms":4,"meldung":"Pensum beginnt vor dem Eintritt."}
+{"t":"2026-12-19T18:33:03.769Z","fall":"AB-12","methode":"POST","pfad":"/api/people/52/close","status":204,"ms":8}
+{"t":"2026-12-19T18:33:03.775Z","fall":"AB-12","methode":"POST","pfad":"/api/people/52/plan","status":400,"ms":6,"meldung":"Der Zeitraum enthält einen abgeschlossenen Monat."}
+{"t":"2026-12-19T18:33:03.780Z","fall":"AB-12","methode":"GET","pfad":"/api/state?person=52","status":200,"ms":5}
+{"t":"2026-12-19T18:33:03.789Z","fall":"AB-12","methode":"POST","pfad":"/api/people/52/close","status":204,"ms":9}
+{"t":"2026-12-19T18:33:03.796Z","fall":"RR-12","methode":"GET","pfad":"/api/state?","status":200,"ms":5}
+{"t":"2026-12-19T18:33:03.800Z","fall":"RR-12","methode":"GET","pfad":"/api/state?person=5&month=2026-11","status":200,"ms":4}
+{"t":"2026-12-19T18:33:03.804Z","fall":"RR-12","methode":"GET","pfad":"/api/state?person=5&month=2026-10","status":200,"ms":4}
+{"t":"2026-12-19T18:33:03.809Z","fall":"RR-12","methode":"POST","pfad":"/api/people/5/close","status":204,"ms":5}
+{"t":"2026-12-19T18:33:03.814Z","fall":"RR-12","methode":"POST","pfad":"/api/people/5/close","status":204,"ms":4}
+{"t":"2026-12-19T18:33:03.819Z","fall":"RR-12","methode":"PUT","pfad":"/api/hr/slip/5?month=2026-11","status":204,"ms":6}
+{"t":"2026-12-19T18:33:03.823Z","fall":"RR-12","methode":"POST","pfad":"/api/hr/slip/5/reopen?month=2026-11","status":204,"ms":4}
+{"t":"2026-12-19T18:33:03.826Z","fall":"RR-12","methode":"GET","pfad":"/api/hr/slip/5?month=2026-11","status":200,"ms":3}
+{"t":"2026-12-19T18:33:03.830Z","fall":"RR-12","methode":"POST","pfad":"/api/people/5/close","status":204,"ms":4}
+{"t":"2026-12-19T18:33:03.836Z","fall":"RR-12","methode":"POST","pfad":"/api/people/5/close","status":204,"ms":5}
+{"t":"2026-12-19T18:33:03.841Z","fall":"RR-13","methode":"POST","pfad":"/api/absences","status":204,"ms":4}
+{"t":"2026-12-19T18:33:03.846Z","fall":"RR-13","methode":"GET","pfad":"/api/state?","status":200,"ms":5}
+{"t":"2026-12-19T18:33:03.851Z","fall":"RR-13","methode":"PUT","pfad":"/api/absences/11","status":204,"ms":4}
+{"t":"2026-12-19T18:33:03.855Z","fall":"RR-13","methode":"GET","pfad":"/api/state?","status":200,"ms":4}
+{"t":"2026-12-19T18:33:03.860Z","fall":"RR-13","methode":"PUT","pfad":"/api/absences/11","status":204,"ms":5}
+{"t":"2026-12-19T18:33:03.865Z","fall":"RR-13","methode":"GET","pfad":"/api/state?","status":200,"ms":4}
+{"t":"2026-12-19T18:33:03.871Z","fall":"FE-17","methode":"POST","pfad":"/api/absences","status":204,"ms":5}
+{"t":"2026-12-19T18:33:03.876Z","fall":"FE-17","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":4}
+{"t":"2026-12-19T18:33:03.880Z","fall":"FE-17","methode":"POST","pfad":"/api/absences","status":400,"ms":4,"meldung":"Der Zeitraum überschneidet sich mit einer bestehenden Abwesenheit."}
+{"t":"2026-12-19T18:33:03.884Z","fall":"FE-17","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":4}
+{"t":"2026-12-19T18:33:03.888Z","fall":"FE-17","methode":"GET","pfad":"/api/state?","status":200,"ms":3}
+{"t":"2026-12-19T18:33:03.892Z","fall":"FE-17","methode":"PUT","pfad":"/api/absences/12","status":204,"ms":4}
+{"t":"2026-12-19T18:33:03.897Z","fall":"FE-17","methode":"GET","pfad":"/api/state?","status":200,"ms":5}
+{"t":"2026-12-19T18:33:03.902Z","fall":"FE-18","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":4}
+{"t":"2026-12-19T18:33:03.908Z","fall":"FE-18","methode":"POST","pfad":"/api/entries","status":204,"ms":5}
+{"t":"2026-12-19T18:33:03.912Z","fall":"FE-18","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":4}
+{"t":"2026-12-19T18:33:03.917Z","fall":"FE-18","methode":"GET","pfad":"/api/state?","status":200,"ms":4}
+{"t":"2026-12-19T18:33:03.921Z","fall":"FE-18","methode":"POST","pfad":"/api/entries","status":400,"ms":4,"meldung":"Arbeitstag liegt ausserhalb des zulässigen Zeitraums."}
+{"t":"2026-12-19T18:33:03.927Z","fall":"FE-18","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":5}
+{"t":"2026-12-19T18:33:03.931Z","fall":"FE-18","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":4}
+{"t":"2026-12-19T18:33:03.935Z","fall":"FE-18","methode":"DELETE","pfad":"/api/entries/1897","status":204,"ms":4}
+{"t":"2026-12-19T18:33:03.940Z","fall":"FE-19","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":4}
+{"t":"2026-12-19T18:33:03.945Z","fall":"FE-19","methode":"POST","pfad":"/api/entries","status":204,"ms":5}
+{"t":"2026-12-19T18:33:03.949Z","fall":"FE-19","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":4}
+{"t":"2026-12-19T18:33:03.954Z","fall":"FE-19","methode":"POST","pfad":"/api/entries","status":400,"ms":4,"meldung":"Das Ende liegt in der Zukunft."}
+{"t":"2026-12-19T18:33:03.959Z","fall":"FE-19","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":4}
+{"t":"2026-12-19T18:33:03.963Z","fall":"FE-19","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":4}
+{"t":"2026-12-19T18:33:03.969Z","fall":"FE-19","methode":"DELETE","pfad":"/api/entries/1897","status":204,"ms":5}
+{"t":"2026-12-19T18:33:03.974Z","fall":"FE-20","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":5}
+{"t":"2026-12-19T18:33:03.979Z","fall":"FE-20","methode":"POST","pfad":"/api/entries","status":204,"ms":5}
+{"t":"2026-12-19T18:33:03.984Z","fall":"FE-20","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":5}
+{"t":"2026-12-19T18:33:03.992Z","fall":"FE-20","methode":"GET","pfad":"/api/state?","status":200,"ms":7}
+{"t":"2026-12-19T18:33:03.995Z","fall":"FE-20","methode":"POST","pfad":"/api/absences","status":400,"ms":3,"meldung":"Abwesenheitszeitraum ungültig."}
+{"t":"2026-12-19T18:33:03.999Z","fall":"FE-20","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":4}
+{"t":"2026-12-19T18:33:04.003Z","fall":"FE-20","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":4}
+{"t":"2026-12-19T18:33:04.008Z","fall":"FE-20","methode":"DELETE","pfad":"/api/entries/1897","status":204,"ms":4}
+{"t":"2026-12-19T18:33:04.013Z","fall":"FE-21","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":4}
+{"t":"2026-12-19T18:33:04.019Z","fall":"FE-21","methode":"POST","pfad":"/api/entries","status":204,"ms":6}
+{"t":"2026-12-19T18:33:04.023Z","fall":"FE-21","methode":"POST","pfad":"/api/absences","status":204,"ms":4}
+{"t":"2026-12-19T18:33:04.028Z","fall":"FE-21","methode":"GET","pfad":"/api/state?","status":200,"ms":4}
+{"t":"2026-12-19T18:33:04.033Z","fall":"FE-21","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":5}
+{"t":"2026-12-19T18:33:04.038Z","fall":"FE-21","methode":"PUT","pfad":"/api/absences/13","status":400,"ms":4,"meldung":"Im Zeitraum bestehen Arbeitsbuchungen. Zuerst durch die betreffende Person klären lassen."}
+{"t":"2026-12-19T18:33:04.042Z","fall":"FE-21","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":4}
+{"t":"2026-12-19T18:33:04.048Z","fall":"FE-21","methode":"PUT","pfad":"/api/absences/13","status":204,"ms":6}
+{"t":"2026-12-19T18:33:04.053Z","fall":"FE-21","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":5}
+{"t":"2026-12-19T18:33:04.058Z","fall":"FE-21","methode":"DELETE","pfad":"/api/entries/1897","status":204,"ms":4}
+{"t":"2026-12-19T18:33:04.062Z","fall":"FE-22","methode":"GET","pfad":"/api/hr/slip/2?month=2026-12","status":200,"ms":3}
+{"t":"2026-12-19T18:33:04.066Z","fall":"FE-22","methode":"PUT","pfad":"/api/hr/slip/2?month=2026-12","status":400,"ms":4,"meldung":"Abzüge oder Korrekturen übersteigen den Bruttolohn."}
+{"t":"2026-12-19T18:33:04.069Z","fall":"FE-22","methode":"PUT","pfad":"/api/hr/slip/2?month=2026-12","status":400,"ms":4,"meldung":"Ungültiger Geldbetrag. Maximal zwei Dezimalstellen verwenden."}
+{"t":"2026-12-19T18:33:04.073Z","fall":"FE-22","methode":"PUT","pfad":"/api/hr/slip/2?month=2026-12","status":400,"ms":3,"meldung":"Lohnmodell unbekannt."}
+{"t":"2026-12-19T18:33:04.075Z","fall":"FE-22","methode":"GET","pfad":"/api/hr/slip/2?month=2026-12","status":200,"ms":3}
+{"t":"2026-12-19T18:33:04.081Z","fall":"FE-23","methode":"GET","pfad":"/api/state?","status":200,"ms":5}
+{"t":"2026-12-19T18:33:04.085Z","fall":"FE-23","methode":"POST","pfad":"/api/people","status":400,"ms":3,"meldung":"Login nur mit a–z, Ziffern, Punkt, Bindestrich und Unterstrich."}
+{"t":"2026-12-19T18:33:04.088Z","fall":"FE-23","methode":"POST","pfad":"/api/people","status":400,"ms":3,"meldung":"Login nur mit a–z, Ziffern, Punkt, Bindestrich und Unterstrich."}
+{"t":"2026-12-19T18:33:04.091Z","fall":"FE-23","methode":"POST","pfad":"/api/people","status":400,"ms":3,"meldung":"Login bereits vergeben."}
+{"t":"2026-12-19T18:33:04.094Z","fall":"FE-23","methode":"POST","pfad":"/api/people","status":400,"ms":3,"meldung":"Anfangssaldo ausserhalb des Bereichs."}
+{"t":"2026-12-19T18:33:04.097Z","fall":"FE-23","methode":"POST","pfad":"/api/people","status":400,"ms":3,"meldung":"Anfangssaldo ausserhalb des Bereichs."}
+{"t":"2026-12-19T18:33:04.100Z","fall":"FE-23","methode":"POST","pfad":"/api/people","status":400,"ms":3,"meldung":"Passwort benötigt 10 bis 128 Zeichen."}
+{"t":"2026-12-19T18:33:04.103Z","fall":"FE-23","methode":"POST","pfad":"/api/people","status":400,"ms":3,"meldung":"Rolle unbekannt."}
+{"t":"2026-12-19T18:33:04.106Z","fall":"FE-23","methode":"POST","pfad":"/api/people","status":400,"ms":3,"meldung":"Sieben Tageswerte in Minuten angeben, zusammen höchstens 40 Stunden."}
+{"t":"2026-12-19T18:33:04.109Z","fall":"FE-23","methode":"POST","pfad":"/api/people","status":400,"ms":3,"meldung":"Sieben Tageswerte in Minuten angeben, zusammen höchstens 40 Stunden."}
+{"t":"2026-12-19T18:33:04.113Z","fall":"FE-23","methode":"POST","pfad":"/api/people","status":400,"ms":4,"meldung":"Sieben Tageswerte in Minuten angeben, zusammen höchstens 40 Stunden."}
+{"t":"2026-12-19T18:33:04.119Z","fall":"FE-23","methode":"POST","pfad":"/api/projects","status":400,"ms":5,"meldung":"Projektname bereits vorhanden."}
+{"t":"2026-12-19T18:33:04.123Z","fall":"FE-23","methode":"GET","pfad":"/api/state?","status":200,"ms":4}
+{"t":"2026-12-19T18:33:04.218Z","fall":"FE-23","methode":"POST","pfad":"/api/people","status":204,"ms":95}
+{"t":"2026-12-19T18:33:04.223Z","fall":"FE-23","methode":"GET","pfad":"/api/state?","status":200,"ms":5}
+{"t":"2026-12-19T18:33:04.228Z","fall":"MA-03","methode":"GET","pfad":"/api/state?","status":200,"ms":3}
+{"t":"2026-12-19T18:33:04.230Z","fall":"MA-03","methode":"GET","pfad":"/api/state?month=2026-10","status":200,"ms":3}
+{"t":"2026-12-19T18:33:04.235Z","fall":"MA-03","methode":"POST","pfad":"/api/absences","status":204,"ms":4}
+{"t":"2026-12-19T18:33:04.238Z","fall":"MA-03","methode":"POST","pfad":"/api/people/2/close","status":400,"ms":3,"meldung":"Zuerst offene Anträge oder die laufende Stempeluhr klären."}
+{"t":"2026-12-19T18:33:04.242Z","fall":"MA-03","methode":"GET","pfad":"/api/state?person=2&month=2026-10","status":200,"ms":4}
+{"t":"2026-12-19T18:33:04.244Z","fall":"MA-03","methode":"POST","pfad":"/api/people/2/close","status":400,"ms":2,"meldung":"Monat liegt vor dem Eintritt."}
+{"t":"2026-12-19T18:33:04.248Z","fall":"MA-03","methode":"GET","pfad":"/api/state?","status":200,"ms":4}
+{"t":"2026-12-19T18:33:04.252Z","fall":"MA-03","methode":"PUT","pfad":"/api/absences/14","status":204,"ms":4}
+{"t":"2026-12-19T18:33:04.273Z","methode":"GET","pfad":"/","status":200,"ms":3}
+{"t":"2026-12-19T18:33:04.275Z","methode":"GET","pfad":"/api/state","status":401,"ms":1}
+{"t":"2026-12-19T18:33:04.277Z","fall":"AN-07","methode":"GET","pfad":"/api/hr/hours?month=2026-12","status":403,"ms":2,"meldung":"Für diese Aktion fehlt die Berechtigung."}
+{"t":"2026-12-19T18:33:04.282Z","fall":"AN-07","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":4}
+{"t":"2026-12-19T18:33:04.285Z","fall":"AN-07","methode":"GET","pfad":"/api/state?month=2026-11","status":200,"ms":3}
+{"t":"2026-12-19T18:33:04.289Z","fall":"AN-07","methode":"GET","pfad":"/api/state?","status":200,"ms":4}
+{"t":"2026-12-19T18:33:04.292Z","fall":"AN-07","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":3}
+{"t":"2026-12-19T18:33:04.296Z","fall":"AN-07","methode":"GET","pfad":"/api/state?month=2026-11","status":200,"ms":4}
+{"t":"2026-12-19T18:33:04.300Z","fall":"AN-07","methode":"GET","pfad":"/api/state?","status":200,"ms":3}
+{"t":"2026-12-19T18:33:04.303Z","fall":"AN-07","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":3}
+{"t":"2026-12-19T18:33:04.308Z","fall":"AN-07","methode":"GET","pfad":"/api/state?month=2026-11","status":200,"ms":5}
+{"t":"2026-12-19T18:33:04.312Z","fall":"AN-07","methode":"GET","pfad":"/api/state?","status":200,"ms":4}
+{"t":"2026-12-19T18:33:04.315Z","fall":"AN-07","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":3}
+{"t":"2026-12-19T18:33:04.318Z","fall":"AN-07","methode":"GET","pfad":"/api/state?month=2026-11","status":200,"ms":3}
+{"t":"2026-12-19T18:33:04.321Z","fall":"AN-07","methode":"GET","pfad":"/api/state?","status":200,"ms":3}
+{"t":"2026-12-19T18:33:04.325Z","fall":"AN-07","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":3}
+{"t":"2026-12-19T18:33:04.328Z","fall":"AN-07","methode":"GET","pfad":"/api/state?month=2026-11","status":200,"ms":3}
+{"t":"2026-12-19T18:33:04.332Z","fall":"AN-07","methode":"GET","pfad":"/api/state?","status":200,"ms":5}
+{"t":"2026-12-19T18:33:04.336Z","fall":"AN-07","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":3}
+{"t":"2026-12-19T18:33:04.340Z","fall":"AN-07","methode":"GET","pfad":"/api/state?month=2026-11","status":200,"ms":4}
+{"t":"2026-12-19T18:33:04.344Z","fall":"AN-07","methode":"GET","pfad":"/api/state?","status":200,"ms":4}
+{"t":"2026-12-19T18:33:04.349Z","fall":"AN-07","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":5}
+{"t":"2026-12-19T18:33:04.353Z","fall":"AN-07","methode":"GET","pfad":"/api/state?month=2026-11","status":200,"ms":4}
+{"t":"2026-12-19T18:33:04.357Z","fall":"AN-07","methode":"GET","pfad":"/api/state?","status":200,"ms":4}
+{"t":"2026-12-19T18:33:04.361Z","fall":"AN-07","methode":"GET","pfad":"/api/state?month=2026-12","status":200,"ms":3}
+{"t":"2026-12-19T18:33:04.364Z","fall":"AN-07","methode":"GET","pfad":"/api/state?month=2026-11","status":200,"ms":3}
+{"t":"2026-12-19T18:33:04.368Z","fall":"AN-07","methode":"GET","pfad":"/api/state?","status":200,"ms":3}

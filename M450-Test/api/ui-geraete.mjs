@@ -12,6 +12,7 @@ import { Sitzung } from "./lib/http.mjs";
 import { Ergebnis, markdown } from "./lib/protokoll.mjs";
 import { M } from "./lib/kontext.mjs";
 import { warte, monatVon, vormonat, uhr } from "./lib/werkzeug.mjs";
+import { uiFaelle } from "./lib/ui-faelle.mjs";
 
 pruefeKonfig();
 
@@ -63,7 +64,7 @@ class Cdp {
     const { sessionId } = await this.send("Target.attachToTarget", { targetId, flatten: true });
     const s = (m, p) => this.send(m, p, sessionId);
     return {
-      s,
+      s, browserContextId,
       async js(ausdruck) {
         const r = await s("Runtime.evaluate", { expression: ausdruck, awaitPromise: true, returnByValue: true });
         if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text);
@@ -194,6 +195,8 @@ async function personenauswahl(cdp, ordner, f) {
 }
 
 // --- Ablauf ------------------------------------------------------------------------
+// Aufruf: node ui-geraete.mjs [--nur GP-01,UI-06,…]
+const nur = process.argv.includes("--nur") ? process.argv[process.argv.indexOf("--nur") + 1].split(",").map((x) => x.trim().toUpperCase()) : null;
 const laufId = `${new Date().toISOString().slice(0, 19).replace(/[-:]/g, "").replace("T", "_")}_${konfig.zielname}_ui`;
 const ordner = path.join(TESTROOT, "ergebnisse", laufId);
 fs.mkdirSync(ordner, { recursive: true });
@@ -207,7 +210,8 @@ const faelle = [
     run: (f) => geraeteFall(cdp, p, ordner, f) })),
   { id: "UI-04", risiko: "R1 Abrechnung / R2 Rollenrechte", prio: 1, anforderung: "Q03, F13, F19", methode: "Oberflächentest (Sichtprüfung Personenauswahl)", titel: "Personalbüro: Personenauswahl unterscheidet alle Personen",
     rolle: "HR", ausgang: "Datenbestand des Ziels", soll: "Jede Person eindeutig erkennbar (keine identischen Einträge in der Auswahl)", run: (f) => personenauswahl(cdp, ordner, f) },
-];
+  ...uiFaelle({ cdp, einrichten, anmelden, profil: PROFILE[0] }).map((x) => ({ ...x, run: (f) => x.run(ordner, f) })),
+].filter((x) => !nur || nur.includes(x.id));
 for (const fall of faelle) {
   const e = new Ergebnis(fall);
   ergebnisse.push(e);
