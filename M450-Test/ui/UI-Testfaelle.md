@@ -21,7 +21,7 @@ Anmeldung auf g01: Basic Auth und Tempus-Anmeldung hat Joel Felix im Testbrowser
 | UI-02 | Nach neuer Anmeldung / Neuladen gespeichert, Korrektur übernommen | Mitarbeit | lokal und g01, Chrome | bestanden | UI-02-1 … UI-02-3, G-UI-02-1 … 3 |
 | UI-03 | Fehleingaben mit verständlicher Meldung, Daten unverändert, Löschen | Mitarbeit | lokal und g01, Chrome | bestanden | UI-03-1 … UI-03-5, G-UI-03-1 … 6 |
 | UI-04 | Personenauswahl HR unterscheidet alle Personen | HR | g01 (Chrome und headless), lokal | **Abweichung auf g01 (B-03)**, lokal bestanden | G-UI-04-1 … 3, `ergebnisse/20261211_080744_g01_ui/UI-04-personenauswahl.png` |
-| UI-05 | Rollen sehen nur ihre Bereiche | Projektleitung, HR | lokal und g01, Chrome | bestanden | UI-05-1, UI-05-2, G-UI-05-1, G-UI-05-2 |
+| UI-05 | Rollen sehen nur ihre Bereiche | Projektleitung, HR (11.12.); Projektleitung, Entwicklungsleitung, HR, Administration (19.12.) | lokal und g01, Chrome | bestanden | UI-05-1, UI-05-2, G-UI-05-1, G-UI-05-2, G2-UI-05-1 … 5 |
 | GP-01 | Büro: Desktop 1366 × 768, LAN | Mitarbeit | g01 und lokal, headless | bestanden | `GP-01-1 … GP-01-4.png` |
 | GP-02 | Homeoffice: Laptop 1280 × 800, DSL 20 ms / 16 Mbit/s | Mitarbeit | g01 und lokal, headless | bestanden | `GP-02-1 … GP-02-4.png` |
 | GP-03 | unterwegs: Smartphone 390 × 844, Mobilfunk 150 ms / 1.6 Mbit/s | Mitarbeit | g01 und lokal, headless | bestanden | `GP-03-1 … GP-03-4.png` |
@@ -168,6 +168,15 @@ Sichtbarer Chrome (Browser-Erweiterung zur Fernsteuerung), Konto `nora.keller` (
 | UI-03 | Buchung 02.12. 09:00–11:30 | 10:00–11:00 → Meldung Überschneidung; 13:00–14:00 / 60 → Meldung Pause; Arbeitstag 21.12.2026 → Meldung Zeitraum; 14:00–13:00 → Meldung Ende/Beginn; Dialog bleibt offen; nach Abbrechen Journal unverändert; Löschen mit Rückfrage → Ausgangswerte | «Dieser Zeitraum überschneidet sich mit einer Buchung.» / «Die Pause muss kürzer als die erfasste Zeit sein.» / «Arbeitstag liegt ausserhalb des zulässigen Zeitraums.» / «Das Ende muss am selben Tag nach dem Beginn liegen.»; Journal unverändert; nach Löschen «Keine Buchungen für diese Auswahl», Übersicht 0:00 und −126:20 | bestanden; Meldung zum Datum in der Zukunft nennt den Grund nicht (B-06) | G2-UI-03-1 … 8 |
 | UI-07 (Chrome) | Stempeluhr gestoppt | Einstempeln-Dialog mit Projekt und Bemerkung; Uhr «Läuft» mit Startzeit; Verwerfen mit Rückfrage; danach «Gestoppt», keine Buchung | wie Soll; angezeigte Startzeit 19:57 bei Uhrzeit des Testrechners 19:53:49 (B-05) | bestanden, Beobachtung B-05 | G2-UI-07-1 … 4 |
 | UI-08 (Chrome) | Dezember 2026 | Monatsauswertung zeigt Vortrag −14:20, Arbeitszeit 0:00, Soll bis Stichtag 112:00 (14 Plantage × 8:00), Neuer Saldo −126:20 (= Vortrag − Soll), Soll ganzer Monat 184:00, Tageszeilen ab 20.12. «offen» | wie Soll; Änderungsprotokoll listet alle Schritte dieses Durchgangs mit Zeitpunkt, Person und Vorgang | bestanden | G2-UI-08-monatsauswertung |
+
+**Rollenansichten (UI-05, 19.12.2026, 20:47–20:51 Schweizer Zeit):** Joel Felix meldete sich nacheinander mit vier Rollenkonten an; die Prüfung erfolgte lesend, ohne Daten anzulegen oder zu ändern, danach jeweils Abmelden.
+
+| Rolle / Konto | Soll | Ist | Status | Screenshots |
+|---|---|---|---|---|
+| Projektleitung `samira.frei` | Menü ohne Verwaltung und Personalbüro; «Projektstunden» nur eigenes Projekt | Menü: Übersicht, Arbeitszeiten, Abwesenheiten, Monatsauswertung, Projektstunden; «Zugewiesene Projekte» nur Kundenportal; Dezember 0 Beteiligte / 0:00 h, November 50 Beteiligte / 2308:34 h (gleich wie 11.12.) | bestanden | G2-UI-05-1, G2-UI-05-2 |
+| Entwicklungsleitung `jonas.baumann` | Menü ohne Verwaltung und Personalbüro; «Projektstunden» alle Projekte | gleiches Menü wie PL; «Alle Projekte» November: Betrieb & Support 2325:34 h, Interne Weiterbildung 2335:48 h, Kundenportal 2308:34 h, Total 6969:56 h (Summe nachgerechnet) | bestanden | G2-UI-05-3 |
+| HR `elena.rossi` | Personalbüro mit allen Personen; keine Verwaltung, keine Projektstunden | Menü: Übersicht, Arbeitszeiten, Abwesenheiten, Monatsauswertung, Personalbüro; «Stundenauswertung · alle Mitarbeitenden» mit 50 Zeilen, Knöpfe «Stundenliste als CSV» und «Liste drucken»; «Martina Müller» und «Stefan Meier» je zweimal (B-03) | bestanden (B-03 bestätigt) | G2-UI-05-4 |
+| Administration `andrea.schmid` | Verwaltung, Personalbüro und Projektstunden | Menü zusätzlich Verwaltung, Personalbüro, Projektstunden; Verwaltung zeigt Konten, drei Projekte mit «Leitung zuweisen», «Projekt anlegen», Wochenpläne | bestanden | G2-UI-05-5 |
 
 Nach dem Durchgang: `node spuren.mjs` (lesend, alle Test- und Lastkonten) siehe Abschnitt Aufräumen im Testbericht.
 

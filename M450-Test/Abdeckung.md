@@ -14,7 +14,7 @@ Diese Datei zeigt, welche Testfälle jede Anforderung des Pflichtenhefts (F01–
 | T | `20261219_185517_g01` (Gegenprobe `20261219_185517_lokal`) | g01 | Nachlauf AN-08 (Serverzeit, neu) | g01 Abweichung (+222 s), lokal bestanden |
 | UL | `20261219_183929_lokal_ui` | lokal | Geräte- und Oberflächenfälle headless (11 Fälle) | 11 bestanden |
 | US | `20261219_184907_g01_ui` | Server g01 | Geräte- und Oberflächenfälle headless (11 Fälle) | 9 bestanden, 2 Abweichung (UI-04, UI-09) |
-| C | `ui/screenshots/g01-20261219/` | Server g01, sichtbarer Chrome | UI-01 … UI-03, Stempeluhr, Monatsauswertung als Mitarbeit (20 Bilder) | bestanden, Beobachtung Serverzeit |
+| C | `ui/screenshots/g01-20261219/` | Server g01, sichtbarer Chrome | UI-01 … UI-03, Stempeluhr, Monatsauswertung als Mitarbeit; UI-05 Rollenansichten PL, EL, HR, Administration (25 Bilder) | bestanden, Beobachtung Serverzeit |
 
 Frühere Läufe vom 19.12. (`20261219_182111_lokal`, `20261219_184359_lokal`, `20261219_182228_g01`, `20261219_182337_g01`, `20261219_182545_g01_ui`, `20261219_182607_lokal_ui`, `20261219_183158_lokal`) sind Zwischenstände desselben Tages vor den neuen Fällen bzw. vor Testkorrekturen; sie bestätigen dieselben Abweichungen.
 
@@ -38,7 +38,7 @@ Art: **API** = Systemtest über die Schnittstelle (`api/run.mjs`), **Unit** = Ko
 | F12 | Monatsauswertung, Druck, CSV | UI-08 (neu, CSV), UI-10 (neu, Druck/PDF), Chrome Monatsauswertung | UI headless, Chrome | bestanden (UL, US, C) | Lücke vom 11.12. geschlossen |
 | F13 | Zeitmonat abschliessen | MA-01, MA-02, MA-03 (neu), RR-07 | API | MA-01, RR-07 bestanden (L, S); MA-02, MA-03 nur L (A5) | — |
 | F14 | Abschluss wieder öffnen | MA-02, RR-12 (neu) | API, lokal | MA-02 bestanden (L); RR-12 Abweichung (L) → B-01 | — |
-| F15 | Projektstunden je Rolle | RR-02, AB-01, UI-11 (neu) | API, UI headless | bestanden (L, S, UL, US) | Gleichnamige Personen im Projektbericht (B-03) |
+| F15 | Projektstunden je Rolle | RR-02, AB-01, UI-11 (neu), UI-05 Chrome | API, UI headless, Chrome | bestanden (L, S, UL, US, C) | Gleichnamige Personen im Projektbericht (B-03) |
 | F16 | Projekte und Leitung verwalten | RR-09, RR-11, FE-23 (neu, doppelter Projektname) | API | RR-09 bestanden (L, S); RR-11, FE-23 nur L | — |
 | F17 | Änderungsprotokoll | ZE-10 (neu) | API | bestanden (L, S) | Lücke vom 11.12. geschlossen; Zeitstempel auf g01 um 3 min 42 s verschoben (B-05) |
 | F18 | HR-Stundenliste, Druck, CSV | AB-07, UI-09 (neu, CSV), UI-10 (Druck) | API, UI headless | AB-07, UI-10 bestanden (L, S, UL, US); UI-09 Abweichung auf US (B-03) | Lücke vom 11.12. geschlossen |
@@ -111,7 +111,7 @@ Art: **API** = Systemtest über die Schnittstelle (`api/run.mjs`), **Unit** = Ko
 | | Gleitzeitsaldo bei Teilzeit | AB-02 (L, S) | ja |
 | | Monatsabrechnung mit Abwesenheit, nachgerechnet | AB-03 … AB-05, AB-08, AB-09, AB-11 mit Orakel `api/lib/werkzeug.mjs` | ja |
 | Rollenrechte | Testkonten und Sollrechte je Rolle | `Testkonzept.md` 5.1, 5.2 | ja |
-| | erlaubte Zugriffe eigen/projekt/übergreifend | RR-01, RR-02, RR-03, RR-13, UI-11 | ja |
+| | erlaubte Zugriffe eigen/projekt/übergreifend | RR-01, RR-02, RR-03, RR-13, UI-11, UI-05 (C) | ja |
 | | unzulässiges Lesen und Ändern mit getrennten Rollen | RR-01, RR-03 … RR-10, RR-12 | ja |
 | Fehleingaben | ungültige Eingabe | FE-01 … FE-23 | ja |
 | | Meldung erklärt Ursache | FE-Prüfschritt «Meldung nennt Ursache», UI-06, Chrome UI-03 | ja |
