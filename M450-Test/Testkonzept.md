@@ -212,6 +212,5 @@ Jeder Testfall enthält im Code Rolle, Ausgangsdaten, Prüfschritte und Soll; da
 | Sitzungsablauf nach 12 h (Q01) | Testdauer | gering |
 | Monatsabschluss, Leitungswechsel, Wochenplan, neue Konten, Passwortwechsel auf dem Server | A5; nur lokal geprüft (RR-11, RR-12, AB-11, AB-12, FE-23, MA-02, MA-03, AN-05, ZE-09) | gering, identischer Quellstand |
 | Druckbild auf echtem Drucker, Öffnen der CSV in Excel | Druck als PDF über den Browser und CSV-Inhalt sind mit UI-08 … UI-10 geprüft, nicht das Papierbild und Excel selbst | gering |
-| Rollenansichten im sichtbaren Chrome für HR, PL, EL, Administration am 19.12. | Anmeldung mit Passwort nicht durch den Testenden; headless mit UI-04/UI-11 geprüft | gering |
 | Portable Windows-Ausgabe, Datensicherung, Migration (Q04, Q07, Q08) | Betrieb liegt beim Kunden | mittel für Datensicherung |
 | Echte Mobilgeräte (iOS/Android) | nur Emulation in Chrome | gering bis mittel |
